@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeVaultGodAI — GOD-MODE JOB HUNT</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--sb:#111827;--card:#1a2233;--cb:#1e2d45;--inp:#1e2a3a;
+  --acc:#f59e0b;--acc2:#d97706;--txt:#e2e8f0;--mut:#64748b;--mut2:#94a3b8;
+  --grn:#22c55e;--red:#ef4444;--blu:#3b82f6;--pur:#8b5cf6;
+  --sw:215px;--bdr:#1e293b;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;font-size:13px;overflow-x:hidden}
+.sb{width:var(--sw);background:var(--sb);border-right:1px solid var(--bdr);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto;scrollbar-width:none}
+.sb::-webkit-scrollbar{display:none}
+.sb-logo{padding:14px 14px 10px;border-bottom:1px solid var(--bdr);cursor:pointer}
+.sb-logo-row{display:flex;align-items:center;gap:8px}
+.sb-ico{width:30px;height:30px;background:linear-gradient(135deg,#f59e0b,#ef4444);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sb-name{font-size:12px;font-weight:700}.sb-sub{font-size:9px;color:var(--acc);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.sb-tag{padding:8px 14px;font-size:10px;color:var(--mut2);border-bottom:1px solid var(--bdr);line-height:1.4}
+.sb-tag span{color:var(--acc)}
+.sb-sec{padding:10px 14px 4px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.sb-sec.gold{color:var(--acc)}
+.ni{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;color:var(--mut2);font-size:12.5px;font-weight:500;transition:all .15s;border-right:2px solid transparent}
+.ni:hover{color:var(--txt);background:rgba(255,255,255,.04)}
+.ni.active{color:var(--txt);background:rgba(245,158,11,.1);border-right-color:var(--acc)}
+.ni .ic{font-size:14px;width:18px;flex-shrink:0}
+.spark{margin-left:auto;font-size:10px;color:var(--acc)}
+.sb-btm{margin-top:auto;border-top:1px solid var(--bdr);padding:10px 14px}
+.cr-box{background:var(--card);border:1px solid var(--cb);border-radius:8px;padding:10px;margin-bottom:8px}
+.cr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cr-num{font-size:18px;font-weight:800}.cr-lbl{font-size:10px;color:var(--mut2)}
+.plan-bdg{background:rgba(245,158,11,.15);color:var(--acc);font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;border:1px solid rgba(245,158,11,.3);cursor:pointer}
+.cr-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.cr-rn{font-size:10px;color:var(--mut2)}.cr-bw{width:60px;height:3px;background:var(--bdr);border-radius:2px}
+.cr-bf{height:100%;background:var(--mut);border-radius:2px}.cr-rv{font-size:10px;color:var(--mut);width:14px;text-align:right}
+.up-lnk{font-size:10px;color:var(--acc);cursor:pointer;margin-top:2px}
+.u-box{display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer}
+.u-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#ef4444);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.u-nm{font-size:11px;font-weight:600}.u-em{font-size:9px;color:var(--mut)}
+.lo-btn{width:100%;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:var(--red);padding:6px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;margin-top:6px;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:5px}
+.main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;min-height:100vh}
+.page{display:none;flex-direction:column;flex:1}.page.active{display:flex}
+.pi{flex:1;padding:24px 28px;max-width:880px}
+.ph{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.ph-ico{width:38px;height:38px;background:var(--card);border:1px solid var(--cb);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ph-ttl{font-size:20px;font-weight:700}.ph-sub{font-size:12px;color:var(--mut2);margin-top:2px}
+.bnr{background:linear-gradient(90deg,rgba(245,158,11,.15),rgba(245,158,11,.05));border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:10px 14px;font-size:11.5px;color:var(--acc);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--cb);border-radius:10px;padding:18px;margin-bottom:16px}
+.card-ttl{font-size:13px;font-weight:600;margin-bottom:12px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.fr1{grid-template-columns:1fr}.fr3{grid-template-columns:1fr 1fr 1fr}
+.fg label{display:block;font-size:11px;font-weight:600;color:var(--mut2);margin-bottom:6px}
+input,textarea,select{width:100%;background:var(--inp);border:1px solid var(--cb);border-radius:7px;padding:9px 12px;color:var(--txt);font-family:'Inter',sans-serif;font-size:12px;outline:none;transition:border-color .15s}
+input:focus,textarea:focus,select:focus{border-color:rgba(245,158,11,.5)}
+input::placeholder,textarea::placeholder{color:var(--mut)}
+textarea{resize:vertical;min-height:110px}
+select{appearance:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .15s}
+.btn-p{background:var(--acc);color:#000}.btn-p:hover{background:var(--acc2);transform:translateY(-1px)}
+.btn-o{background:transparent;border:1px solid var(--cb);color:var(--txt)}.btn-o:hover{border-color:var(--acc);color:var(--acc)}
+.btn-g{background:transparent;color:var(--mut2);border:1px solid var(--cb);padding:7px 14px}.btn-g:hover{color:var(--txt)}
+.btn-full{width:100%;justify-content:center}
+.btn-red{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:var(--red);padding:8px 16px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+.db-top{background:linear-gradient(90deg,rgba(245,158,11,.2),rgba(239,68,68,.1));border-bottom:1px solid rgba(245,158,11,.2);padding:10px 28px;display:flex;align-items:center;justify-content:space-between}
+.db-tag{font-size:10.5px;font-weight:700;color:var(--acc);letter-spacing:1.5px;text-transform:uppercase}
+.zu-card{background:var(--card);border:1px solid var(--cb);border-radius:10px;padding:16px;margin-bottom:16px;display:flex;gap:12px}
+.zu-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#ef4444);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.zu-lbl{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.zu-txt{font-size:12.5px;line-height:1.6;color:var(--mut2)}
+.steps-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.step{display:flex;align-items:flex-start;gap:10px}
+.s-num{width:22px;height:22px;border-radius:50%;background:var(--acc);color:#000;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.s-ttl{font-size:12px;font-weight:600;margin-bottom:2px}.s-dsc{font-size:11px;color:var(--mut2);line-height:1.4}
+.da-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--cb);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.s3c{padding:16px;text-align:center;border-right:1px solid var(--cb)}.s3c:last-child{border-right:none}
+.s3i{font-size:18px;margin-bottom:4px}.s3v{font-size:22px;font-weight:800}.s3l{font-size:10px;color:var(--mut2)}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr}
+.feat-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--bdr)}
+.feat-item:nth-child(odd){border-right:1px solid var(--bdr)}
+.feat-l{display:flex;align-items:center;gap:7px}
+.feat-nm{font-size:11.5px;font-weight:500}.feat-cs{font-size:10px;color:var(--mut2)}
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.qa-c{background:var(--card);border:1px solid var(--cb);border-radius:10px;padding:14px 10px;cursor:pointer;text-align:center;transition:all .15s}
+.qa-c:hover{border-color:rgba(245,158,11,.4);transform:translateY(-2px)}
+.qa-i{font-size:20px;margin-bottom:6px}.qa-n{font-size:11.5px;font-weight:600;margin-bottom:4px}.qa-d{font-size:10px;color:var(--mut2);line-height:1.3}
+.ca-box{background:var(--card);border:1px solid var(--cb);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.ca-row{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--bdr)}.ca-row:last-child{border-bottom:none}
+.ca-dot{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.ca-sub{background:rgba(139,92,246,.15)}.ca-add{background:rgba(34,197,94,.15)}
+.ca-ttl{font-size:11.5px;font-weight:500;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ca-meta{font-size:10px;color:var(--mut);margin-top:1px}
+.ca-tag{font-size:9px;padding:1px 6px;border-radius:4px;font-weight:600}
+.ct-sub{background:rgba(139,92,246,.15);color:var(--pur)}.ct-add{background:rgba(34,197,94,.15);color:var(--grn)}
+.ca-amt{font-size:12px;font-weight:700;color:var(--grn)}
+.pt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pt-c{background:var(--card);border:1px solid var(--cb);border-radius:10px;padding:14px;opacity:.7;transition:all .15s;cursor:pointer}
+.pt-c:hover{opacity:1;border-color:rgba(245,158,11,.4)}
+.pt-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.pt-nm{font-size:11.5px;font-weight:600;margin-bottom:3px}.pt-ds{font-size:10px;color:var(--mut2);line-height:1.3}
+.sec-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-row h3{font-size:14px;font-weight:700}.view-all{font-size:11px;color:var(--acc);cursor:pointer}
+.plan-inc{font-size:12px;font-weight:500;margin-bottom:4px}
+.plan-up-sub{font-size:11px;color:var(--mut2);margin-bottom:12px}
+.up-btn-full{background:var(--acc);color:#000;width:100%;padding:12px;font-size:14px;font-weight:700;border:none;border-radius:8px;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px}
+.up-btn-full:hover{background:var(--acc2)}
+.tr-stats{display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border:1px solid var(--cb);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.tr-c{padding:14px;text-align:center;border-right:1px solid var(--cb)}.tr-c:last-child{border-right:none}
+.tr-n{font-size:24px;font-weight:800}.tr-l{font-size:10px;color:var(--mut2)}
+.tr-ctrl{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.add-btn{background:var(--acc);color:#000;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:5px}
+.vt{display:flex;background:var(--card);border:1px solid var(--cb);border-radius:7px;overflow:hidden}
+.vt-b{padding:7px 14px;font-size:12px;cursor:pointer;color:var(--mut2);background:none;border:none;font-family:'Inter',sans-serif}
+.vt-b.active{background:rgba(245,158,11,.15);color:var(--acc);font-weight:600}
+.app-c{background:var(--card);border:1px solid var(--cb);border-radius:10px;padding:14px 16px;margin-bottom:10px;transition:border-color .15s}
+.app-c:hover{border-color:rgba(245,158,11,.3)}
+.app-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+.app-ttl{font-size:13.5px;font-weight:700}.app-co{font-size:12px;color:var(--mut2)}
+.s-bdg{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:4px}
+.s-app{background:rgba(59,130,246,.15);color:var(--blu)}.s-int{background:rgba(245,158,11,.15);color:var(--acc)}
+.s-off{background:rgba(34,197,94,.15);color:var(--grn)}.s-rej{background:rgba(239,68,68,.15);color:var(--red)}
+.app-meta{display:flex;align-items:center;gap:14px;font-size:11px;color:var(--mut2);flex-wrap:wrap;margin-bottom:4px}
+.app-src{font-size:10px;color:var(--mut)}.app-acts{display:flex;align-items:center;gap:6px}
+.aab{background:none;border:none;cursor:pointer;color:var(--mut);font-size:14px;padding:4px;border-radius:4px;font-family:'Inter',sans-serif}
+.aab:hover{color:var(--txt)}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pipe-col{background:var(--inp);border-radius:10px;padding:12px}
+.pipe-hd{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.pipe-cnt{font-size:10px;background:var(--card);color:var(--mut2);padding:1px 7px;border-radius:10px}
+.pipe-card{background:var(--card);border:1px solid var(--cb);border-radius:8px;padding:10px;margin-bottom:8px;font-size:11.5px}
+.pipe-ttl{font-weight:600;margin-bottom:3px}.pipe-co{color:var(--mut2);font-size:10.5px}.pipe-dt{color:var(--mut);font-size:10px;margin-top:4px}
+.pr-stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--cb);border-radius:10px;overflow:hidden}
+.prs-c{padding:16px;text-align:center;border-right:1px solid var(--cb)}.prs-c:last-child{border-right:none}
+.prs-v{font-size:20px;font-weight:800;color:var(--acc)}.prs-l{font-size:10px;color:var(--mut2)}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.plan-c{background:var(--card);border:1px solid var(--cb);border-radius:12px;padding:20px;position:relative}
+.plan-c.pop{border-color:var(--acc)}.plan-c.eli{border-color:var(--pur)}
+.plan-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;padding:3px 12px;border-radius:20px;white-space:nowrap}
+.plan-tag.p{background:var(--acc);color:#000}.plan-tag.e{background:var(--pur);color:#fff}
+.pn{font-size:16px;font-weight:700;margin-bottom:4px}.pp{font-size:28px;font-weight:800;margin-bottom:2px}
+.pp span{font-size:13px;font-weight:400;color:var(--mut2)}.pd{font-size:11px;color:var(--mut2);margin-bottom:16px}
+.pf li{list-style:none;font-size:11.5px;padding:4px 0;display:flex;align-items:center;gap:7px}
+.pf li.dim{color:var(--mut)}.chk{color:var(--grn)}
+.plan-btn{width:100%;padding:11px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;margin-top:16px;border:none;transition:all .15s}
+.pb-f{background:var(--inp);color:var(--txt);border:1px solid var(--cb)}.pb-f:hover{border-color:var(--acc)}
+.pb-p{background:var(--acc);color:#000}.pb-p:hover{background:var(--acc2)}
+.pb-e{background:var(--pur);color:#fff}.pb-e:hover{background:#7c3aed}
+.cr-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.cp-c{background:var(--card);border:2px solid var(--cb);border-radius:12px;padding:20px;text-align:center;position:relative;transition:border-color .15s}
+.cp-c:hover{border-color:var(--acc)}.cp-c.best{border-color:var(--acc)}
+.cp-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--acc);color:#000;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px}
+.cp-n{font-size:36px;font-weight:800;color:var(--acc)}.cp-l{font-size:11px;color:var(--mut2);margin-bottom:8px}
+.cp-p{font-size:22px;font-weight:800}.cp-per{font-size:10px;color:var(--mut2)}.cp-sav{font-size:10px;color:var(--grn);font-weight:600;margin-bottom:12px}
+.cp-inc li{list-style:none;font-size:11px;color:var(--mut2);padding:2px 0;display:flex;align-items:center;gap:5px}
+.cp-inc li::before{content:'✓';color:var(--grn)}
+.cp-btn{width:100%;padding:10px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;margin-top:14px;background:var(--inp);border:1px solid var(--cb);color:var(--txt);display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.cp-btn:hover{border-color:var(--acc);color:var(--acc)}.cp-btn.bb{background:var(--acc);color:#000;border:none}.cp-btn.bb:hover{background:var(--acc2)}
+.set-tabs{display:flex;border-bottom:1px solid var(--bdr);margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
+.set-tab{padding:10px 14px;font-size:12px;font-weight:500;cursor:pointer;color:var(--mut2);border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:5px;transition:all .15s}
+.set-tab.active{color:var(--txt);border-bottom-color:var(--acc)}.set-tab:hover{color:var(--txt)}
+.set-alert{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--acc);display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--bdr)}.set-row:last-child{border-bottom:none}
+.sr-l{font-size:13px;font-weight:500}.sr-v{font-size:13px;color:var(--mut2)}
+.danger-c{background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);border-radius:10px;padding:16px;margin-bottom:10px}
+.danger-t{font-size:13px;font-weight:700;color:var(--red);margin-bottom:6px}.danger-d{font-size:12px;color:var(--mut2);margin-bottom:12px}
+.cr-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.cm-c{border:2px solid var(--cb);border-radius:10px;padding:14px;text-align:center;cursor:pointer;transition:border-color .15s}
+.cm-c.pop{border-color:var(--acc)}.cm-c:hover{border-color:var(--acc)}
+.cm-n{font-size:20px;font-weight:800;color:var(--acc)}.cm-l{font-size:10px;color:var(--mut2);margin-bottom:6px}.cm-p{font-size:14px;font-weight:700}.cm-s{font-size:10px;color:var(--mut2)}
+.rb-tabs{display:flex;gap:2px;margin-bottom:18px;background:var(--card);border:1px solid var(--cb);padding:3px;border-radius:9px;overflow-x:auto;scrollbar-width:none}
+.rb-tab{flex:1;padding:8px;text-align:center;font-size:12px;font-weight:600;cursor:pointer;border-radius:7px;color:var(--mut2);transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.rb-tab.active{background:var(--inp);color:var(--txt)}
+.rb-mode{display:flex;background:var(--card);border:1px solid var(--cb);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.rb-mb{flex:1;padding:10px;text-align:center;font-size:12px;font-weight:600;cursor:pointer;color:var(--mut2);background:none;border:none;font-family:'Inter',sans-serif;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px}
+.rb-mb.active{background:var(--acc);color:#000}
+.info-blk{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:8px;padding:10px 14px;font-size:11.5px;color:#86efac;margin-bottom:12px;display:flex;align-items:flex-start;gap:7px}
+.tpl-blk{background:var(--inp);border:1px solid var(--cb);border-radius:8px;padding:11px 14px;font-size:12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.prof-blk{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:8px;padding:10px 14px;font-size:11.5px;color:var(--mut2);margin-bottom:14px}
+.prof-blk a{color:var(--acc);text-decoration:none}.sec-hd{font-size:14px;font-weight:700;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--bdr)}
+.rl-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.rlt-b{padding:10px;text-align:center;border-radius:7px;border:2px solid var(--cb);background:var(--inp);color:var(--mut2);cursor:pointer;font-size:12px;font-weight:600;font-family:'Inter',sans-serif;transition:all .15s}
+.rlt-b.active{border-color:var(--acc);color:var(--acc);background:rgba(245,158,11,.08)}
+.an-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.an-c{background:var(--card);border:1px solid var(--cb);border-radius:10px;padding:16px;text-align:center}
+.an-v{font-size:28px;font-weight:800;color:var(--acc)}.an-l{font-size:11px;color:var(--mut2)}
+.rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rv-c{background:var(--card);border:1px solid var(--cb);border-radius:10px;padding:16px}
+.rv-stars{color:var(--acc);margin-bottom:8px;font-size:14px}
+.rv-txt{font-size:12px;color:var(--mut2);line-height:1.6;margin-bottom:10px}
+.rvr{display:flex;align-items:center;gap:8px}.rvr-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.rvr-nm{font-size:12px;font-weight:600}.rvr-rl{font-size:10px;color:var(--mut)}
+.lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lib-c{background:var(--card);border:1px solid var(--cb);border-radius:10px;overflow:hidden;cursor:pointer;transition:all .15s}
+.lib-c:hover{border-color:rgba(245,158,11,.4);transform:translateY(-2px)}
+.lib-prev{height:120px;display:flex;align-items:center;justify-content:center;font-size:36px;border-bottom:1px solid var(--cb)}
+.lib-body{padding:12px}.lib-ttl{font-size:12.5px;font-weight:600;margin-bottom:3px}.lib-meta{font-size:10px;color:var(--mut2)}
+.lib-acts{display:flex;gap:6px;margin-top:10px}
+.lib-b{flex:1;padding:6px;background:var(--inp);border:1px solid var(--cb);color:var(--mut2);border-radius:6px;font-size:10px;cursor:pointer;font-family:'Inter',sans-serif;text-align:center;transition:all .15s}
+.lib-b:hover{color:var(--acc);border-color:rgba(245,158,11,.3)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.tgl{width:42px;height:24px;background:var(--inp);border-radius:12px;position:relative;cursor:pointer;border:1px solid var(--cb);transition:all .2s;flex-shrink:0}
+.tgl.on{background:var(--acc);border-color:var(--acc)}.tgl::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform .2s}
+.tgl.on::after{transform:translateX(18px)}
+.tgl-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bdr)}.tgl-row:last-child{border-bottom:none}
+footer{background:var(--sb);border-top:1px solid var(--bdr);padding:28px 28px 20px;margin-top:auto}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:20px}
+.ft-bn{font-size:14px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ft-bd{font-size:11px;color:var(--mut2);line-height:1.6;max-width:200px}
+.ft-col h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:12px}
+.ft-col a{display:block;font-size:12px;color:var(--mut2);text-decoration:none;margin-bottom:7px;cursor:pointer}.ft-col a:hover{color:var(--txt)}
+.ft-fq{font-size:11.5px;font-weight:600;margin-bottom:4px}.ft-fa{font-size:11px;color:var(--mut2);line-height:1.5;margin-bottom:10px}
+.ft-bot{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--bdr)}
+.ft-cp{font-size:11px;color:var(--mut)}.ft-lnks{display:flex;gap:16px}.ft-lnks a{font-size:11px;color:var(--mut2);text-decoration:none;cursor:pointer}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:400;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--cb);border-radius:16px;width:480px;max-width:calc(100vw - 32px);animation:mIn .2s ease}
+@keyframes mIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.m-hd{padding:20px 22px 16px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between}
+.m-ttl{font-size:16px;font-weight:700}.m-cls{width:28px;height:28px;border-radius:6px;border:1px solid var(--bdr);background:none;color:var(--mut2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px}.m-cls:hover{color:var(--txt)}
+.m-body{padding:20px 22px}.m-ft{padding:14px 22px;border-top:1px solid var(--bdr);display:flex;gap:8px;justify-content:flex-end}
+.zu-fab{position:fixed;bottom:24px;right:24px;z-index:300;background:linear-gradient(135deg,var(--acc),#ef4444);color:#000;font-weight:800;font-size:13px;padding:11px 20px;border-radius:50px;display:flex;align-items:center;gap:6px;cursor:pointer;border:none;font-family:'Inter',sans-serif;box-shadow:0 4px 20px rgba(245,158,11,.4);transition:all .15s}
+.zu-fab:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,158,11,.5)}
+.zu-chat{display:none;position:fixed;bottom:76px;right:24px;width:320px;background:var(--card);border:1px solid var(--cb);border-radius:16px;z-index:300;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);flex-direction:column}
+.zu-chat.open{display:flex}
+.zu-ch{background:linear-gradient(135deg,var(--acc),#ef4444);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.zu-ch-ttl{font-size:14px;font-weight:800;color:#000}.zu-ch-cls{background:none;border:none;color:#000;font-size:18px;cursor:pointer;opacity:.7}
+.zu-msgs{padding:12px;max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.zm{padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.6}
+.zm.bot{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);color:var(--mut2)}.zm.usr{background:var(--inp);color:var(--txt);margin-left:24px}
+.zu-inp-row{padding:10px 12px;border-top:1px solid var(--bdr);display:flex;gap:8px}
+.zu-send{background:var(--acc);border:none;border-radius:50%;width:32px;height:32px;font-size:14px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:500;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--inp);border:1px solid var(--cb);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;animation:tIn .3s ease;box-shadow:0 8px 30px rgba(0,0,0,.4);pointer-events:auto}
+.toast.ok{border-left:3px solid var(--grn)}.toast.err{border-left:3px solid var(--red)}.toast.inf{border-left:3px solid var(--blu)}
+@keyframes tIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.req{color:var(--acc)}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 0 4px}
+.bar-w{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{width:100%;background:linear-gradient(180deg,rgba(245,158,11,.8),rgba(245,158,11,.3));border-radius:4px 4px 0 0}
+.sec-ttl{font-size:22px;font-weight:800;text-align:center;margin:28px 0 4px}
+.sec-sub{font-size:12px;color:var(--mut2);text-align:center;margin-bottom:20px}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-logo" onclick="nav('dashboard')">
+    <div class="sb-logo-row">
+      <div class="sb-ico">⚡</div>
+      <div><div class="sb-name">Resumevault</div><div class="sb-sub">GOD-MODE JOB HUNT</div></div>
+    </div>
+  </div>
+  <div class="sb-tag">⚡ Beat the ATS in <span>60 seconds</span> &amp; God-Mode your job hunt.</div>
+  <div id="nav-dashboard" class="ni active" onclick="nav('dashboard')"><span class="ic">📊</span> Dashboard</div>
+  <div id="nav-autoapply" class="ni" onclick="nav('autoapply')"><span class="ic">🚀</span> Auto Apply</div>
+  <div id="nav-jobanalyzer" class="ni" onclick="nav('jobanalyzer')"><span class="ic">🔍</span> Job Analyzer</div>
+  <div id="nav-resumebuilder" class="ni" onclick="nav('resumebuilder')"><span class="ic">📄</span> Resume Builder</div>
+  <div id="nav-resumelibrary" class="ni" onclick="nav('resumelibrary')"><span class="ic">📚</span> Resume Library</div>
+  <div id="nav-coverletter" class="ni" onclick="nav('coverletter')"><span class="ic">✉️</span> Cover Letter</div>
+  <div id="nav-followupemail" class="ni" onclick="nav('followupemail')"><span class="ic">📬</span> Follow-Up Email</div>
+  <div id="nav-settings" class="ni" onclick="nav('settings')"><span class="ic">⚙️</span> Settings</div>
+  <div id="nav-tracker" class="ni" onclick="nav('tracker')"><span class="ic">📋</span> Application Tracker</div>
+  <div id="nav-analytics" class="ni" onclick="nav('analytics')"><span class="ic">📈</span> Analytics</div>
+  <div id="nav-pricing" class="ni" onclick="nav('pricing')"><span class="ic">💳</span> Pricing</div>
+  <div id="nav-reviews" class="ni" onclick="nav('reviews')"><span class="ic">⭐</span> Reviews</div>
+  <div class="ni" style="color:var(--acc)" onclick="toggleZU()"><span class="ic">🤖</span> ZU — Career Bestie</div>
+  <div class="sb-sec gold">⚡ PREMIUM</div>
+  <div class="ni" onclick="toast('Upgrade to unlock Interview Coach!','inf')"><span class="ic">🎤</span> Interview Coach <span class="spark">✦</span></div>
+  <div class="ni" onclick="toast('Upgrade to unlock Salary Negotiation!','inf')"><span class="ic">💰</span> Salary Negotiation <span class="spark">✦</span></div>
+  <div class="ni" onclick="toast('Upgrade to unlock Career Roadmap!','inf')"><span class="ic">🗺️</span> Career Roadmap <span class="spark">✦</span></div>
+  <div class="ni" onclick="toast('Upgrade to unlock Portfolio Ideas!','inf')"><span class="ic">💡</span> Portfolio Ideas <span class="spark">✦</span></div>
+  <div class="sb-sec">⊙ ADMIN</div>
+  <div class="ni" onclick="toast('Admin Controls','inf')"><span class="ic">🛡️</span> Admin Controls</div>
+  <div class="ni" onclick="toggleZU()"><span class="ic">🤖</span> AI Assistant</div>
+  <div class="sb-btm">
+    <div class="cr-box">
+      <div class="cr-top"><div><span class="cr-num">30</span> <span class="cr-lbl">credits</span></div><span class="plan-bdg" onclick="nav('pricing')">Free · Credits</span></div>
+      <div class="cr-row"><span class="cr-rn">AI Resume</span><div class="cr-bw"><div class="cr-bf" style="width:0%"></div></div><span class="cr-rv">0</span></div>
+      <div class="cr-row"><span class="cr-rn">Cover Letter</span><div class="cr-bw"><div class="cr-bf" style="width:0%"></div></div><span class="cr-rv">0</span></div>
+      <div class="cr-row"><span class="cr-rn">Mock Intervi...</span><div class="cr-bw"><div class="cr-bf" style="width:0%"></div></div><span class="cr-rv">0</span></div>
+      <div class="cr-row"><span class="cr-rn">Auto Apply</span><div class="cr-bw"><div class="cr-bf" style="width:0%"></div></div><span class="cr-rv">0</span></div>
+    </div>
+    <div class="up-lnk" onclick="nav('pricing')">⚡ Upgrade for more uses →</div>
+    <div class="u-box" onclick="nav('settings')">
+      <div class="u-av">AJ</div>
+      <div><div class="u-nm">Angel Jones</div><div class="u-em">angeljonez0410@gmail.com</div></div>
+    </div>
+    <button class="lo-btn" onclick="toast('You have been logged out.','ok')">↪ Log Out</button>
+  </div>
+</aside>
+
+<div class="main">
+
+<!-- DASHBOARD PAGE -->
+<div class="page active" id="page-dashboard">
+  <div class="db-top">
+    <span class="db-tag">⚡ Beat the ATS in 60 seconds · God-Mode your Job Hunt</span>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-g" style="font-size:12px;padding:6px 12px" onclick="nav('jobanalyzer')">Analyze a Job →</button>
+      <button class="btn btn-p" style="font-size:12px;padding:6px 12px" onclick="nav('pricing')">Upgrade Plans</button>
+    </div>
+  </div>
+  <div class="pi" style="max-width:860px">
+    <div class="zu-card">
+      <div class="zu-av">🤖</div>
+      <div style="flex:1">
+        <div class="zu-lbl">ZU — YOUR AI CAREER BESTIE</div>
+        <div class="zu-txt" id="zu-msg">Hey Angel! ⭐ Your job search is an exciting adventure, and every application brings you closer to your amazing future! Keep shining bright and remember, the right opportunity is just around the corner! ✨</div>
+      </div>
+      <span style="font-size:18px;cursor:pointer;color:var(--mut)" onclick="refreshZU()">↻</span>
+    </div>
+    <div class="card">
+      <div style="font-size:16px;font-weight:700;margin-bottom:4px">🚀 How to Get Started</div>
+      <div style="font-size:11.5px;color:var(--mut2);margin-bottom:16px">Follow these 6 simple steps to create your first resume. <a href="#" style="color:var(--acc)" onclick="toggleZU();return false">Not sure where to start? Click "Ask ZU" below!</a></div>
+      <div class="steps-grid">
+        <div class="step"><div class="s-num">1</div><div><div class="s-ttl">Add your information</div><div class="s-dsc">Fill in your name, skills, and work history so AI can build your resume.</div></div></div>
+        <div class="step"><div class="s-num">2</div><div><div class="s-ttl">Paste the job description</div><div class="s-dsc">Copy and paste the job posting so AI tailors your resume to that job.</div></div></div>
+        <div class="step"><div class="s-num">3</div><div><div class="s-ttl">Choose a resume style</div><div class="s-dsc">Pick a template that fits your field — modern, classic, creative, and more.</div></div></div>
+        <div class="step"><div class="s-num">4</div><div><div class="s-ttl">Generate your resume</div><div class="s-dsc">Click the big button and AI writes your resume in about 20 seconds.</div></div></div>
+        <div class="step"><div class="s-num">5</div><div><div class="s-ttl">Check your ATS score</div><div class="s-dsc">See how well your resume matches the job. Fix any gaps shown.</div></div></div>
+        <div class="step"><div class="s-num">6</div><div><div class="s-ttl">Download as PDF or Word</div><div class="s-dsc">Save your resume and apply for the job right away.</div></div></div>
+      </div>
+      <div class="da-btns">
+        <button class="btn btn-p" onclick="nav('resumebuilder')">📄 Start My Resume</button>
+        <button class="btn btn-o" onclick="nav('resumebuilder')">⬆ Upload Old Resume</button>
+        <button class="btn btn-o btn-full" onclick="nav('resumelibrary')">📚 View My Resume Library</button>
+        <button class="btn btn-p btn-full" onclick="toggleZU()">✦ Ask ZU for Help</button>
+      </div>
+      <div style="font-size:11px;color:var(--mut);text-align:center;margin-top:8px">💡 Not sure which button to click? Click <a href="#" style="color:var(--acc)" onclick="toggleZU();return false">Ask ZU for Help</a> and type your question.</div>
+    </div>
+    <div class="card">
+      <div style="font-size:14px;font-weight:700;margin-bottom:14px">👑 Your Unlocked Features</div>
+      <div class="stats3" style="margin-bottom:16px">
+        <div class="s3c"><div class="s3i">👑</div><div class="s3v">Free</div><div class="s3l">Plan</div></div>
+        <div class="s3c"><div class="s3i">⚡</div><div class="s3v">30</div><div class="s3l">Credits</div></div>
+        <div class="s3c"><div class="s3i">🔓</div><div class="s3v">7/12</div><div class="s3l">Unlocked</div></div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">CORE</div>
+      <div class="feat-grid">
+        <div class="feat-item"><div class="feat-l"><span>🔓</span><div><div class="feat-nm">AI Resume</div><div class="feat-cs">free Plan</div></div></div><span style="color:var(--grn)">✓</span></div>
+        <div class="feat-item"><div class="feat-l"><span>🔓</span><div><div class="feat-nm">Job Analyzer</div><div class="feat-cs">free Plan</div></div></div><span style="color:var(--grn)">✓</span></div>
+        <div class="feat-item"><div class="feat-l"><span>🔓</span><div><div class="feat-nm">ATS Score</div><div class="feat-cs">1 credit</div></div></div><span style="color:var(--grn)">✓</span></div>
+        <div class="feat-item"><div class="feat-l"><span>🔓</span><div><div class="feat-nm">Advanced ATS Report</div><div class="feat-cs">3 credits</div></div></div><span style="color:var(--grn)">✓</span></div>
+        <div class="feat-item"><div class="feat-l"><span>🔓</span><div><div class="feat-nm">Premium Templates</div><div class="feat-cs">free Plan</div></div></div><span style="color:var(--grn)">✓</span></div>
+        <div class="feat-item"><div class="feat-l"><span>🔓</span><div><div class="feat-nm">Resume Comparison</div><div class="feat-cs">1 credit</div></div></div><span style="color:var(--grn)">✓</span></div>
+        <div class="feat-item"><div class="feat-l"><span>🔓</span><div><div class="feat-nm">AI Cover Letter</div><div class="feat-cs">free Plan</div></div></div><span style="color:var(--grn)">✓</span></div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:1px;margin:14px 0 10px">ADVANCED</div>
+      <div class="feat-grid">
+        <div class="feat-item"><div class="feat-l"><span>🔒</span><div><div class="feat-nm">Auto Apply</div></div></div><span style="color:var(--mut)">—</span></div>
+        <div class="feat-item"><div class="feat-l"><span>🔒</span><div><div class="feat-nm">Mock Interview</div></div></div><span style="color:var(--mut)">—</span></div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:1px;margin:14px 0 10px">OUTPUT</div>
+      <div class="feat-grid">
+        <div class="feat-item"><div class="feat-l"><span>🔒</span><div><div class="feat-nm">PDF Download</div></div></div><span style="color:var(--mut)">—</span></div>
+        <div class="feat-item"><div class="feat-l"><span>🔒</span><div><div class="feat-nm">Word Download</div></div></div><span style="color:var(--mut)">—</span></div>
+        <div class="feat-item"><div class="feat-l"><span>🔒</span><div><div class="feat-nm">Library Editing</div></div></div><span style="color:var(--mut)">—</span></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;margin-bottom:16px">
+      <div class="card" style="margin:0">
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px">⚡ AI Credits</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <span style="font-size:32px;font-weight:800">30</span><span style="font-size:13px;color:var(--mut2)">credits</span>
+          <button style="background:var(--acc);border:none;border-radius:50%;width:28px;height:28px;font-size:14px;cursor:pointer;flex-shrink:0" onclick="nav('pricing')">⚡</button>
+        </div>
+        <div style="font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">CREDIT USAGE:</div>
+        <div style="font-size:10.5px;color:var(--mut2);line-height:2">AI Resume: 5 cr · Cover Letter: 3 cr<br>Job Analysis: 2 cr · Follow-Up: 2 cr<br>Mock Interview: 10 cr · Auto Apply: 2 cr<br>Salary Neg.: 3 cr · Career Roadmap: 3 cr</div>
+        <button class="btn btn-p btn-full" style="margin-top:12px;font-size:12px" onclick="nav('pricing')">+ Buy Credits</button>
+        <div style="font-size:10px;color:var(--mut2);margin-top:8px;text-align:center">💡 Upgrade to Pro for 80 resumes/month!</div>
+      </div>
+      <div class="card" style="margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <div style="font-size:32px;margin-bottom:8px">🧳</div><div style="font-size:32px;font-weight:800">4</div><div style="font-size:11px;color:var(--mut2)">Total Applications</div>
+      </div>
+      <div class="card" style="margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <div style="font-size:32px;margin-bottom:8px">📈</div><div style="font-size:32px;font-weight:800">4</div><div style="font-size:11px;color:var(--mut2)">Active Applications</div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <span style="font-size:14px;font-weight:700">👑 Your Plan</span><span style="font-size:11px;color:var(--mut2)">Free</span>
+      </div>
+      <div class="plan-inc">✓ 2 AI resumes/mo &nbsp;✓ 2 cover letters/mo &nbsp;✓ 2 job analyses/mo</div>
+      <div class="plan-up-sub">Upgrade for unlimited AI power — 80 resumes, cover letters &amp; premium tools.</div>
+      <button class="up-btn-full" onclick="nav('pricing')">⚡ Upgrade to Pro — $29.99/mo</button>
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:14px;font-weight:700;margin-bottom:12px">Quick Actions</div>
+      <div class="qa-grid">
+        <div class="qa-c" onclick="nav('jobanalyzer')"><div class="qa-i">🔍</div><div class="qa-n">Analyze Job</div><div class="qa-d">Extract ATS keywords from a job posting</div></div>
+        <div class="qa-c" onclick="nav('resumebuilder')"><div class="qa-i">📄</div><div class="qa-n">Build Resume</div><div class="qa-d">Generate a tailored resume</div></div>
+        <div class="qa-c" onclick="nav('coverletter')"><div class="qa-i">✉️</div><div class="qa-n">Cover Letter</div><div class="qa-d">Write a compelling cover letter</div></div>
+        <div class="qa-c" onclick="nav('followupemail')"><div class="qa-i">📬</div><div class="qa-n">Follow-Up</div><div class="qa-d">Craft a professional follow-up email</div></div>
+      </div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div class="sec-row"><h3>🕐 Recent Credit Activity</h3><span class="view-all">View all →</span></div>
+      <div class="ca-box">
+        <div class="ca-row"><div class="ca-dot ca-sub">🔄</div><div><div class="ca-ttl">Plan upgraded from elite to free by admin <span class="ca-tag ct-sub">Subscription</span></div><div class="ca-meta">Apr 25, 2026, 03:09 AM · Balance: <strong>30 credits</strong></div></div></div>
+        <div class="ca-row"><div class="ca-dot ca-add">＋</div><div style="flex:1"><div class="ca-ttl">test_unlock · Reason: test_unlock <span class="ca-tag ct-add">Added</span></div><div class="ca-meta">Apr 25, 2026, 03:09 AM · Balance: <strong>30 credits</strong></div></div><div class="ca-amt">+10</div></div>
+        <div class="ca-row"><div class="ca-dot ca-sub">🔄</div><div><div class="ca-ttl">Plan upgraded from elite to free by admin <span class="ca-tag ct-sub">Subscription</span></div><div class="ca-meta">Apr 25, 2026, 03:00 AM · Balance: <strong>20 credits</strong></div></div></div>
+        <div class="ca-row"><div class="ca-dot ca-add">＋</div><div style="flex:1"><div class="ca-ttl">test_unlock · Reason: test_unlock <span class="ca-tag ct-add">Added</span></div><div class="ca-meta">Apr 25, 2026, 03:00 AM · Balance: <strong>20 credits</strong></div></div><div class="ca-amt">+10</div></div>
+        <div class="ca-row"><div class="ca-dot ca-sub">🔄</div><div><div class="ca-ttl">Plan upgraded from pro to free by admin <span class="ca-tag ct-sub">Subscription</span></div><div class="ca-meta">Apr 25, 2026, 02:57 AM · Balance: <strong>10 credits</strong></div></div></div>
+      </div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div class="sec-row"><h3>Premium Tools</h3><span class="view-all" onclick="nav('pricing')">Unlock all →</span></div>
+      <div class="pt-grid">
+        <div class="pt-c" onclick="nav('pricing')"><div class="pt-top"><span style="font-size:20px">🎤</span><span style="color:var(--mut)">🔒</span></div><div class="pt-nm">Mock Interview</div><div class="pt-ds">Practice with AI-generated questions</div></div>
+        <div class="pt-c" onclick="nav('pricing')"><div class="pt-top"><span style="font-size:20px">💰</span><span style="color:var(--mut)">🔒</span></div><div class="pt-nm">Salary Negotiation</div><div class="pt-ds">Ready-to-use negotiation scripts</div></div>
+        <div class="pt-c" onclick="nav('pricing')"><div class="pt-top"><span style="font-size:20px">🗺️</span><span style="color:var(--mut)">🔒</span></div><div class="pt-nm">Career Roadmap</div><div class="pt-ds">Step-by-step plan to your goals</div></div>
+        <div class="pt-c" onclick="nav('pricing')"><div class="pt-top"><span style="font-size:20px">💡</span><span style="color:var(--mut)">🔒</span></div><div class="pt-nm">Portfolio Ideas</div><div class="pt-ds">Impress recruiters with standout projects</div></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="ft-grid">
+      <div><div class="ft-bn">⚡ ResumeVaultGodAI</div><div class="ft-bd">Beat the ATS in 60 seconds. AI-powered resumes, cover letters, and career tools to land your dream job faster.</div></div>
+      <div class="ft-col"><h4>PRODUCT</h4><a onclick="nav('resumebuilder')">Resume Builder</a><a onclick="nav('coverletter')">Cover Letter AI</a><a onclick="nav('jobanalyzer')">Job Analyzer</a><a onclick="nav('pricing')">Mock Interview</a><a onclick="nav('autoapply')">Auto Apply</a><a onclick="nav('pricing')">Salary Negotiation</a><a onclick="nav('pricing')">Career Roadmap</a></div>
+      <div class="ft-col"><h4>SUPPORT</h4><a>Contact Us</a><a>Help Center</a><a onclick="toggleZU()">Chat with ZU (AI)</a><a onclick="nav('pricing')">Billing &amp; Plans</a><a onclick="nav('reviews')">Reviews</a></div>
+      <div class="ft-col"><h4>FAQ</h4><div class="ft-fq">What is ATS optimization?</div><div class="ft-fa">Our AI tailors your resume to pass Applicant Tracking Systems used by 99% of Fortune 500s.</div><div class="ft-fq">Can I cancel anytime?</div><div class="ft-fa">Yes — cancel your subscription anytime with no penalties.</div><div class="ft-fq">Do credits expire?</div><div class="ft-fa">No! Your purchased credits never expire.</div></div>
+    </div>
+    <div class="ft-bot"><span class="ft-cp">© 2026 ResumeVaultGodAI. All rights reserved.</span><div class="ft-lnks"><a>Privacy Policy</a><a>Terms of Service</a><a>Cookie Policy</a></div></div>
+  </footer>
+</div>
+
+<!-- JOB ANALYZER -->
+<div class="page" id="page-jobanalyzer">
+  <div class="pi">
+    <div class="ph"><div class="ph-ico">🔍</div><div><div class="ph-ttl">Job Analyzer</div><div class="ph-sub">Paste a job description to extract ATS keywords and get strategic insights</div></div></div>
+    <div class="bnr">⚡ Excellence isn't an act, it's a habit. Build the habit with Resumevault.</div>
+    <div class="card">
+      <div class="fr"><div class="fg"><label>Job Title</label><input id="ja-title" placeholder="e.g. Senior Product Manager"></div><div class="fg"><label>Company</label><input id="ja-co" placeholder="e.g. Google"></div></div>
+      <div class="fg" style="margin-bottom:14px"><label>Job Description</label><textarea id="ja-desc" placeholder="Paste the full job description here..." style="min-height:160px"></textarea></div>
+      <button class="btn btn-p" onclick="analyzeJob()">🔍 Step 1: Analyze Job</button>
+    </div>
+    <div id="ja-results" style="display:none" class="card">
+      <div class="card-ttl">✅ Analysis Results</div>
+      <div id="ja-keywords" style="margin-bottom:14px"></div>
+      <div id="ja-score"></div>
+    </div>
+  </div>
+  <footer><div class="ft-bot" style="border:0;padding:0 28px 16px"><span class="ft-cp">© 2026 ResumeVaultGodAI.</span><div class="ft-lnks"><a>Privacy Policy</a><a>Terms of Service</a></div></div></footer>
+</div>
+
+<!-- RESUME BUILDER -->
+<div class="page" id="page-resumebuilder">
+  <div class="pi">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+      <div class="ph" style="margin:0"><div class="ph-ico">📄</div><div><div class="ph-ttl">AI Resume Builder</div><div class="ph-sub">ATS-optimized resumes tailored to your dream job</div></div></div>
+      <div class="card" style="margin:0;padding:10px 16px;text-align:right"><div style="font-size:11px;color:var(--mut2)">⚡ <span style="font-size:18px;font-weight:800;color:var(--txt)">0</span></div><div style="font-size:10px;color:var(--mut)">Credits Remaining</div></div>
+    </div>
+    <div class="rb-tabs">
+      <div class="rb-tab active" onclick="rbTab(this,'build')">📄 Build Resume</div>
+      <div class="rb-tab" onclick="rbTab(this,'quick')">⚡ Quick Mode</div>
+      <div class="rb-tab" onclick="rbTab(this,'templates')">🎨 Templates</div>
+      <div class="rb-tab" onclick="rbTab(this,'upload')">⬆ Upload &amp; Improve</div>
+      <div class="rb-tab" onclick="rbTab(this,'compare')">⚖ Compare</div>
+    </div>
+    <div id="rb-build">
+      <div class="rb-mode">
+        <button class="rb-mb active" id="rb-real" onclick="rbMode('real')">📄 Real Resume</button>
+        <button class="rb-mb" id="rb-ai" onclick="rbMode('ai')">🤖 AI Resume Builder</button>
+      </div>
+      <div class="info-blk">✅ <div><strong>Real Resume Mode</strong><br>Only uses your provided information. Missing details get clear placeholders — never invented content.</div></div>
+      <div class="tpl-blk"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px">📋</span><div><div style="font-size:12px;font-weight:600">Template: ATS-Friendly</div><div style="font-size:10px;color:var(--mut2)">Plain single-column. Maximum ATS compatibility. Zero design frills.</div></div></div><button class="btn btn-g" style="font-size:11px;padding:5px 12px" onclick="rbTab(document.querySelectorAll('.rb-tab')[2],'templates')">Change</button></div>
+      <div class="prof-blk">ℹ Complete your <a href="#" onclick="nav('settings');return false">Profile</a> for faster, more personalized resumes.</div>
+      <div class="card">
+        <div class="sec-hd">🎯 Target Job</div>
+        <div class="fr"><div class="fg"><label>Job Title</label><input id="rb-jtitle" placeholder="e.g. Marketing Manager"></div><div class="fg"><label>Company (optional)</label><input id="rb-co" placeholder="e.g. Amazon"></div></div>
+        <div class="fg" style="margin-bottom:14px"><label>Career Goal</label><input id="rb-goal" placeholder="e.g. Transition into project management"></div>
+        <div class="fg" style="margin-bottom:14px"><label>Job Description <span style="font-weight:400;color:var(--mut2)">(optional but recommended)</span></label><textarea id="rb-jdesc" placeholder="Paste the job posting here — the AI will match your resume to it..." style="min-height:90px"></textarea></div>
+        <div class="fg"><label>Resume Length</label>
+          <div class="rl-toggle"><button class="rlt-b" id="rl-1" onclick="setLen(1)">1 Page</button><button class="rlt-b active" id="rl-f" onclick="setLen(2)">Full Resume</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sec-hd">👤 Personal Info</div>
+        <div class="fr"><div class="fg"><label>Full Name</label><input id="rb-name" value="Angel Jones"></div><div class="fg"><label>Email</label><input id="rb-email" value="angeljonez0410@gmail.com"></div></div>
+        <div class="fr"><div class="fg"><label>Phone</label><input id="rb-phone" placeholder="(555) 123-4567"></div><div class="fg"><label>City, State</label><input id="rb-loc" placeholder="Los Angeles, CA"></div></div>
+        <div class="fg"><label>LinkedIn URL</label><input id="rb-li" placeholder="linkedin.com/in/yourname"></div>
+      </div>
+      <div class="card">
+        <div class="sec-hd">📝 Background</div>
+        <div class="fg" style="margin-bottom:14px"><label>Professional Summary</label><textarea id="rb-summary" placeholder="Write 2-3 sentences, or leave blank and AI writes it..."></textarea></div>
+        <div class="fg" style="margin-bottom:14px"><label>Skills</label><textarea id="rb-skills" placeholder="Microsoft Office, Customer Service, Project Management..." style="min-height:70px"></textarea></div>
+        <div class="fg" style="margin-bottom:14px"><label>Work Experience</label><textarea id="rb-exp" placeholder="Job Title at Company (Start - End Date)&#10;What you did and achieved..." style="min-height:90px"></textarea></div>
+        <div class="fg"><label>Education</label><input id="rb-edu" placeholder="e.g. Bachelor of Science in Business - UCLA (2019)"></div>
+      </div>
+      <button class="btn btn-p" style="margin-bottom:16px" onclick="generateResume()">⚡ Generate Resume</button>
+      <div id="rb-output" style="display:none" class="card">
+        <div class="card-ttl">✅ Your Resume Preview</div>
+        <div id="rb-preview" style="font-size:12px;line-height:1.8;color:var(--mut2)"></div>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <button class="btn btn-p" onclick="toast('PDF download requires Pro plan!','inf')">⬇ Download PDF</button>
+          <button class="btn btn-o" onclick="toast('Word download requires Pro plan!','inf')">⬇ Download Word</button>
+          <button class="btn btn-g" onclick="saveToLibrary()">💾 Save to Library</button>
+        </div>
+      </div>
+    </div>
+    <div id="rb-quick" style="display:none" class="card">
+      <div class="card-ttl">⚡ Quick Mode</div>
+      <p style="color:var(--mut2);font-size:12px;margin-bottom:14px">Paste a job description and your existing resume — AI instantly creates an optimized version in seconds.</p>
+      <div class="fg" style="margin-bottom:14px"><label>Your Existing Resume (paste text)</label><textarea placeholder="Paste your current resume text here..." style="min-height:120px"></textarea></div>
+      <div class="fg" style="margin-bottom:14px"><label>Target Job Description</label><textarea placeholder="Paste the job posting here..." style="min-height:100px"></textarea></div>
+      <button class="btn btn-p" onclick="toast('Quick Mode requires 5 credits. You have 30 remaining.','ok')">⚡ Quick Generate (5 credits)</button>
+    </div>
+    <div id="rb-templates" style="display:none">
+      <div style="font-size:14px;font-weight:700;margin-bottom:14px">🎨 Choose a Template</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+        <div class="lib-c" onclick="selectTemplate('ATS-Friendly')"><div class="lib-prev" style="background:linear-gradient(135deg,#1e2d45,#2d3748)">📋</div><div class="lib-body"><div class="lib-ttl">ATS-Friendly</div><div class="lib-meta">Max ATS compatibility</div></div></div>
+        <div class="lib-c" onclick="selectTemplate('Modern Clean')"><div class="lib-prev" style="background:linear-gradient(135deg,#1e2d45,#1a2233)">✨</div><div class="lib-body"><div class="lib-ttl">Modern Clean</div><div class="lib-meta">Clean & modern look</div></div></div>
+        <div class="lib-c" onclick="selectTemplate('Executive')"><div class="lib-prev" style="background:linear-gradient(135deg,#2a1e40,#1a2233)">🏆</div><div class="lib-body"><div class="lib-ttl">Executive</div><div class="lib-meta">C-suite ready</div></div></div>
+        <div class="lib-c" onclick="selectTemplate('Creative Bold')"><div class="lib-prev" style="background:linear-gradient(135deg,#1e3a40,#1a2233)">🎨</div><div class="lib-body"><div class="lib-ttl">Creative Bold</div><div class="lib-meta">Stand out visually</div></div></div>
+        <div class="lib-c" onclick="selectTemplate('Minimalist')"><div class="lib-prev" style="background:linear-gradient(135deg,#1e2a40,#1a2233)">⬜</div><div class="lib-body"><div class="lib-ttl">Minimalist</div><div class="lib-meta">Less is more</div></div></div>
+        <div class="lib-c" onclick="selectTemplate('Two-Column')"><div class="lib-prev" style="background:linear-gradient(135deg,#2d1e40,#1a2233)">📑</div><div class="lib-body"><div class="lib-ttl">Two-Column</div><div class="lib-meta">Space-efficient</div></div></div>
+      </div>
+    </div>
+    <div id="rb-upload" style="display:none" class="card">
+      <div class="card-ttl">⬆ Upload &amp; Improve</div>
+      <div style="border:2px dashed var(--cb);border-radius:10px;padding:40px;text-align:center;cursor:pointer" id="dropzone" onclick="document.getElementById('file-up').click()" ondragover="event.preventDefault();this.style.borderColor='var(--acc)'" ondragleave="this.style.borderColor=''" ondrop="handleDrop(event)">
+        <div style="font-size:36px;margin-bottom:12px">📄</div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:6px" id="dz-text">Drop your resume here or click to browse</div>
+        <div style="font-size:11px;color:var(--mut)">PDF · DOCX · TXT · RTF</div>
+      </div>
+      <input type="file" id="file-up" style="display:none" accept=".pdf,.doc,.docx,.txt" onchange="handleFileSelect(this)">
+      <button class="btn btn-p" style="margin-top:14px" onclick="toast('File uploaded! AI is improving your resume...','ok')">⚡ Improve My Resume</button>
+    </div>
+    <div id="rb-compare" style="display:none" class="card">
+      <div class="card-ttl">⚖ Compare Resumes</div>
+      <p style="color:var(--mut2);font-size:12px;margin-bottom:14px">Compare two versions of your resume side-by-side against a job description.</p>
+      <div class="fr"><div class="fg"><label>Resume Version A</label><textarea placeholder="Paste first resume version..."></textarea></div><div class="fg"><label>Resume Version B</label><textarea placeholder="Paste second resume version..."></textarea></div></div>
+      <div class="fg" style="margin-bottom:14px"><label>Job Description</label><textarea placeholder="Paste the job description..."></textarea></div>
+      <button class="btn btn-p" onclick="toast('Comparing resumes... (1 credit)','ok')">⚖ Compare (1 credit)</button>
+    </div>
+  </div>
+  <footer><div class="ft-bot" style="border:0;padding:0 28px 16px"><span class="ft-cp">© 2026 ResumeVaultGodAI.</span></div></footer>
+</div>
+
+<!-- COVER LETTER -->
+<div class="page" id="page-coverletter">
+  <div class="pi">
+    <div class="ph"><div class="ph-ico">✉️</div><div><div class="ph-ttl">Cover Letter Writer</div><div class="ph-sub">Create a compelling cover letter matched to the role</div></div></div>
+    <div class="card">
+      <div class="fr"><div class="fg"><label>Job Title</label><input id="cl-title" placeholder="e.g. Senior Product Manager"></div><div class="fg"><label>Company</label><input id="cl-co" placeholder="e.g. Google"></div></div>
+      <div class="fr"><div class="fg"><label>Hiring Manager (optional)</label><input id="cl-hm" placeholder="e.g. Jane Smith"></div><div class="fg"><label>Tone</label><select id="cl-tone"><option>Professional</option><option>Friendly</option><option>Bold</option><option>Enthusiastic</option><option>Formal</option></select></div></div>
+      <div class="fg" style="margin-bottom:14px"><label>Job Description</label><textarea id="cl-desc" placeholder="Paste the job description here..." style="min-height:130px"></textarea></div>
+      <button class="btn btn-p" onclick="generateCoverLetter()">⚡ Generate Cover Letter</button>
+    </div>
+    <div id="cl-output" style="display:none" class="card">
+      <div class="card-ttl">✅ Your Cover Letter</div>
+      <div id="cl-preview" style="font-size:12.5px;line-height:1.9;color:var(--mut2);white-space:pre-line"></div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn btn-p" onclick="copyCL()">📋 Copy to Clipboard</button>
+        <button class="btn btn-g" onclick="toast('Edit mode activated!','ok')">✏️ Edit</button>
+      </div>
+    </div>
+  </div>
+  <footer><div class="ft-bot" style="border:0;padding:0 28px 16px"><span class="ft-cp">© 2026 ResumeVaultGodAI.</span></div></footer>
+</div>
+
+<!-- FOLLOW-UP EMAIL -->
+<div class="page" id="page-followupemail">
+  <div class="pi">
+    <div class="ph"><div class="ph-ico">📬</div><div><div class="ph-ttl">Follow-Up Email Writer</div><div class="ph-sub">Craft a professional follow-up email after your application or interview</div></div></div>
+    <div class="card">
+      <div class="fr"><div class="fg"><label>Job Title</label><input id="fu-title" placeholder="e.g. Senior Product Manager"></div><div class="fg"><label>Company</label><input id="fu-co" placeholder="e.g. Google"></div></div>
+      <div class="fr"><div class="fg"><label>Recipient Name (optional)</label><input id="fu-name" placeholder="e.g. Jane Smith"></div><div class="fg"><label>Email Type</label><select id="fu-type"><option>Post-Application Follow-Up</option><option>Post-Interview Thank You</option><option>Check-In After No Response</option><option>Negotiation Follow-Up</option></select></div></div>
+      <div class="fg" style="margin-bottom:14px"><label>Additional Context (optional)</label><textarea id="fu-ctx" placeholder="e.g. Interviewed last Tuesday, met with Sarah from HR..." style="min-height:90px"></textarea></div>
+      <button class="btn btn-p" onclick="generateEmail()">⚡ Generate Email</button>
+    </div>
+    <div id="fu-output" style="display:none" class="card">
+      <div class="card-ttl">✅ Your Follow-Up Email</div>
+      <div id="fu-preview" style="font-size:12.5px;line-height:1.9;color:var(--mut2);white-space:pre-line"></div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn btn-p" onclick="copyFU()">📋 Copy to Clipboard</button>
+        <button class="btn btn-g" onclick="toast('Opening email client...','ok')">📧 Open in Email</button>
+      </div>
+    </div>
+  </div>
+  <footer><div class="ft-bot" style="border:0;padding:0 28px 16px"><span class="ft-cp">© 2026 ResumeVaultGodAI.</span></div></footer>
+</div>
+
+<!-- AUTO APPLY -->
+<div class="page" id="page-autoapply">
+  <div class="pi">
+    <div class="ph"><div class="ph-ico">🚀</div><div><div class="ph-ttl">Live Jobs</div><div class="ph-sub">Find real, active job listings with working apply links</div></div></div>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px">
+        <div class="fg"><label>Job Title / Keywords <span class="req">*</span></label><input id="aa-kw" placeholder="React Developer, Nurse, Sales..."></div>
+        <div class="fg"><label>Location</label><input id="aa-loc" placeholder="City, State or Remote"></div>
+        <div class="fg"><label>Job Type</label><select id="aa-type"><option>Any Type</option><option>Full-Time</option><option>Part-Time</option><option>Remote</option><option>Contract</option></select></div>
+      </div>
+      <button class="btn btn-p btn-full" onclick="searchJobs()">🔍 Search Live Jobs</button>
+    </div>
+    <div id="aa-results" style="display:none">
+      <div class="sec-row"><h3>Search Results</h3><span class="view-all" id="aa-count"></span></div>
+      <div id="aa-list"></div>
+    </div>
+  </div>
+  <footer><div class="ft-bot" style="border:0;padding:0 28px 16px"><span class="ft-cp">© 2026 ResumeVaultGodAI.</span></div></footer>
+</div>
+
+<!-- APPLICATION TRACKER -->
+<div class="page" id="page-tracker">
+  <div class="pi" style="max-width:880px">
+    <div class="ph"><div class="ph-ico">📋</div><div><div class="ph-ttl">Application Tracker</div><div class="ph-sub">Track every job application in one place</div></div></div>
+    <div class="tr-stats">
+      <div class="tr-c"><div class="tr-n" id="tr-total">4</div><div class="tr-l">Total</div></div>
+      <div class="tr-c"><div class="tr-n" id="tr-applied">4</div><div class="tr-l">Applied</div></div>
+      <div class="tr-c"><div class="tr-n" id="tr-int" style="color:var(--acc)">0</div><div class="tr-l">Interviewing</div></div>
+      <div class="tr-c"><div class="tr-n" id="tr-off" style="color:var(--grn)">0</div><div class="tr-l">Offers</div></div>
+      <div class="tr-c"><div class="tr-n" id="tr-rej" style="color:var(--red)">0</div><div class="tr-l">Rejected</div></div>
+    </div>
+    <div class="tr-ctrl">
+      <button class="add-btn" onclick="openAddApp()">＋ Add Application</button>
+      <div class="vt"><button class="vt-b active" id="vt-list" onclick="switchView('list')">List</button><button class="vt-b" id="vt-pipe" onclick="switchView('pipeline')">Pipeline</button></div>
+      <select id="tr-filter" onchange="filterApps()" style="width:auto;padding:7px 24px 7px 10px;font-size:12px">
+        <option value="all">All Status</option><option value="applied">Applied</option><option value="interviewing">Interviewing</option><option value="offer">Offer</option><option value="rejected">Rejected</option>
+      </select>
+    </div>
+    <div id="tr-list-view"><div id="app-list"></div></div>
+    <div id="tr-pipe-view" style="display:none"><div class="pipeline" id="pipe-board"></div></div>
+  </div>
+  <footer><div class="ft-bot" style="border:0;padding:0 28px 16px"><span class="ft-cp">© 2026 ResumeVaultGodAI.</span></div></footer>
+</div>
+
+<!-- ANALYTICS -->
+<div class="page" id="page-analytics">
+  <div class="pi">
+    <div class="ph"><div class="ph-ico">📈</div><div><div class="ph-ttl">Analytics</div><div class="ph-sub">Track your job search performance over time</div></div></div>
+    <div class="an-grid">
+      <div class="an-c"><div class="an-v">4</div><div class="an-l">Total Applications</div></div>
+      <div class="an-c"><div class="an-v">4</div><div class="an-l">Active Applications</div></div>
+      <div class="an-c"><div class="an-v">0%</div><div class="an-l">Interview Rate</div></div>
+      <div class="an-c"><div class="an-v">88%</div><div class="an-l">Avg ATS Match Score</div></div>
+      <div class="an-c"><div class="an-v">3</div><div class="an-l">Resumes Generated</div></div>
+      <div class="an-c"><div class="an-v">30</div><div class="an-l">Credits Remaining</div></div>
+    </div>
+    <div class="card">
+      <div class="card-ttl">📅 Applications This Week</div>
+      <div class="bar-chart" id="bar-chart"></div>
+      <div style="display:flex;gap:8px;margin-top:4px" id="bar-labels"></div>
+    </div>
+    <div class="card">
+      <div class="card-ttl">🎯 Application Status Breakdown</div>
+      <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+        <div style="text-align:center"><div style="font-size:28px;font-weight:800;color:var(--blu)">4</div><div style="font-size:11px;color:var(--mut2)">Applied</div></div>
+        <div style="text-align:center"><div style="font-size:28px;font-weight:800;color:var(--acc)">0</div><div style="font-size:11px;color:var(--mut2)">Interviewing</div></div>
+        <div style="text-align:center"><div style="font-size:28px;font-weight:800;color:var(--grn)">0</div><div style="font-size:11px;color:var(--mut2)">Offers</div></div>
+        <div style="text-align:center"><div style="font-size:28px;font-weight:800;color:var(--red)">0</div><div style="font-size:11px;color:var(--mut2)">Rejected</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-ttl">💡 AI Insights</div>
+      <div style="font-size:12.5px;color:var(--mut2);line-height:2">
+        ✅ Your average ATS match score of <strong style="color:var(--acc)">88%</strong> is excellent — keep targeting roles that match your skills.<br>
+        📈 You've applied to <strong style="color:var(--txt)">4 jobs</strong> this month. Aim for 10+ applications per week.<br>
+        🎯 Most of your applications are in <strong style="color:var(--txt)">Remote Data Entry</strong> roles. Consider diversifying.<br>
+        ⚡ <a href="#" style="color:var(--acc)" onclick="nav('pricing');return false">Upgrade to Pro</a> to unlock Auto Apply and apply to 200 jobs automatically.
+      </div>
+    </div>
+  </div>
+  <footer><div class="ft-bot" style="border:0;padding:0 28px 16px"><span class="ft-cp">© 2026 ResumeVaultGodAI.</span></div></footer>
+</div>
+
+<!-- PRICING -->
+<div class="page" id="page-pricing">
+  <div class="pi" style="max-width:880px">
+    <div style="text-align:center;padding:32px 0 24px">
+      <h1 style="font-size:28px;font-weight:800;margin-bottom:8px">Build a Resume That Gets Seen.</h1>
+      <p style="font-size:13px;color:var(--mut2);margin-bottom:20px">ResumeVault AI helps you create ATS-friendly resumes, match job descriptions,<br>and apply smarter with AI — so recruiters actually call you back.</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-bottom:28px">
+        <button class="btn btn-p" onclick="nav('resumebuilder')">⚡ Start Free</button>
+        <button class="btn btn-o">View Plans</button>
+      </div>
+      <div class="pr-stats">
+        <div class="prs-c"><div class="prs-v">50K+</div><div class="prs-l">Happy Users</div></div>
+        <div class="prs-c"><div class="prs-v">85%</div><div class="prs-l">Interview Rate</div></div>
+        <div class="prs-c"><div class="prs-v">200K+</div><div class="prs-l">Resumes Built</div></div>
+        <div class="prs-c"><div class="prs-v">14 Days</div><div class="prs-l">Avg. Time to Offer</div></div>
+      </div>
+    </div>
+    <div class="sec-ttl">Simple, Honest Pricing</div>
+    <div class="sec-sub">Start free. Upgrade when you're ready. Cancel anytime.</div>
+    <div class="plans-grid">
+      <div class="plan-c"><div class="pn">Free</div><div class="pp">$0<span>/forever</span></div><div class="pd">Perfect for getting started</div><ul class="pf"><li><span class="chk">✓</span> 2 AI resume generations</li><li><span class="chk">✓</span> Basic resume templates</li><li><span class="chk">✓</span> Basic ATS score</li><li><span class="chk">✓</span> Resume library access</li><li><span class="chk">✓</span> Application tracker</li><li class="dim"><span>—</span> Full ATS keyword report</li><li class="dim"><span>—</span> AI cover letters</li><li class="dim"><span>—</span> Auto-apply</li><li class="dim"><span>—</span> Mock interviews</li></ul><button class="plan-btn pb-f">Start Free</button></div>
+      <div class="plan-c pop"><div class="plan-tag p">Most Popular</div><div class="pn">Pro</div><div class="pp">$29.99<span>/month</span></div><div class="pd">Best for active job seekers</div><ul class="pf"><li><span class="chk">✓</span> 80 AI resume generations/mo</li><li><span class="chk">✓</span> Full ATS keyword scoring</li><li><span class="chk">✓</span> All resume templates</li><li><span class="chk">✓</span> Resume editing tools</li><li><span class="chk">✓</span> PDF + Word downloads</li><li><span class="chk">✓</span> AI cover letters</li><li><span class="chk">✓</span> Job match scoring</li><li><span class="chk">✓</span> Priority support</li></ul><button class="plan-btn pb-p" onclick="toast('Redirecting to checkout...','ok')">Upgrade to Pro</button></div>
+      <div class="plan-c eli"><div class="plan-tag e">Maximum Power</div><div class="pn">Elite</div><div class="pp">$79.99<span>/month</span></div><div class="pd">For serious career changers</div><ul class="pf"><li><span class="chk">✓</span> 150 AI resume generations/mo</li><li><span class="chk">✓</span> Unlimited cover letters &amp; emails</li><li><span class="chk">✓</span> Unlimited ATS analysis</li><li><span class="chk">✓</span> 200 auto-applications/month</li><li><span class="chk">✓</span> Mock interview sessions</li><li><span class="chk">✓</span> Salary negotiation AI</li><li><span class="chk">✓</span> Career roadmap builder</li><li><span class="chk">✓</span> Portfolio ideas generator</li><li><span class="chk">✓</span> 24/7 priority support</li></ul><button class="plan-btn pb-e" onclick="toast('Redirecting to checkout...','ok')">Go Elite</button></div>
+    </div>
+    <div class="sec-ttl" style="font-size:20px">⚡ AI Credit Packs</div>
+    <div class="sec-sub">Pay-as-you-go · Credits <strong style="color:var(--acc)">never expire</strong> · Use for any feature</div>
+    <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:20px;font-size:11px;color:var(--mut2)">
+      <span>📄 AI Resume: 5 cr</span><span>✉️ Cover Letter: 3 cr</span><span>🔍 Job Analysis: 2 cr</span><span>🎤 Mock Interview: 10 cr</span><span>🚀 Auto-Apply: 2 cr</span><span>💰 Salary Neg.: 3 cr</span>
+    </div>
+    <div class="cr-packs">
+      <div class="cp-c"><div class="cp-n">50</div><div class="cp-l">Credits</div><div class="cp-p">$9.99</div><div class="cp-per">$0.20/credit</div><div class="cp-sav">&nbsp;</div><ul class="cp-inc"><li>10 AI resumes</li><li>16 cover letters</li><li>25 auto-applications</li></ul><button class="cp-btn" onclick="toast('Purchasing 50 credits...','ok')">💳 Buy 50 Credits</button></div>
+      <div class="cp-c best"><div class="cp-tag">Best Value</div><div class="cp-n">150</div><div class="cp-l">Credits</div><div class="cp-p">$24.99</div><div class="cp-per">$0.17/credit</div><div class="cp-sav">Save 15%</div><ul class="cp-inc"><li>30 AI resumes</li><li>50 cover letters</li><li>75 auto-applications</li></ul><button class="cp-btn bb" onclick="toast('Purchasing 150 credits...','ok')">💳 Buy 150 Credits</button></div>
+      <div class="cp-c"><div class="cp-n">400</div><div class="cp-l">Credits</div><div class="cp-p">$59.99</div><div class="cp-per">$0.15/credit</div><div class="cp-sav">Save 25%</div><ul class="cp-inc"><li>80 AI resumes</li><li>133 cover letters</li><li>200 auto-applications</li></ul><button class="cp-btn" onclick="toast('Purchasing 400 credits...','ok')">💳 Buy 400 Credits</button></div>
+    </div>
+  </div>
+  <footer><div class="ft-bot" style="border:0;padding:0 28px 16px"><span class="ft-cp">© 2026 ResumeVaultGodAI. All rights reserved.</span><div class="ft-lnks"><a>Privacy Policy</a><a>Terms of Service</a></div></div></footer>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="page-settings">
+  <div class="pi">
+    <div class="ph"><div class="ph-ico">⚙️</div><div><div class="ph-ttl">Settings</div><div class="ph-sub">Your profile, resume data &amp; account</div></div></div>
+    <div class="set-alert">⚡ AI Profile Suggestions — 3 field(s) missing <a style="color:var(--acc);cursor:pointer;font-size:12px" onclick="toast('Opening profile tips...','inf')">Tap to get tips →</a></div>
+    <div class="set-tabs">
+      <div class="set-tab active" onclick="setTab('account',this)">👤 Account</div>
+      <div class="set-tab" onclick="setTab('credits',this)">🕐 Credit History</div>
+      <div class="set-tab" onclick="setTab('profile',this)">🪪 Profile</div>
+      <div class="set-tab" onclick="setTab('experience',this)">💼 Experience</div>
+      <div class="set-tab" onclick="setTab('education',this)">🎓 Education</div>
+      <div class="set-tab" onclick="setTab('notifications',this)">🔔 Notifications</div>
+    </div>
+    <div class="tab-panel active" id="st-account">
+      <div class="card">
+        <div class="set-row"><div class="sr-l">Name</div><div class="sr-v">Angel Jones</div></div>
+        <div class="set-row"><div class="sr-l">Email</div><div class="sr-v">angeljonez0410@gmail.com</div></div>
+        <div class="set-row"><div class="sr-l">Plan</div><div class="sr-v">Free</div></div>
+        <div class="set-row"><div class="sr-l">AI Credits</div><div class="sr-v" style="color:var(--acc)">30 remaining</div></div>
+        <div style="margin-top:14px"><button class="btn btn-p" onclick="nav('pricing')">⬆ Upgrade Plan</button></div>
+      </div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:12px">Buy AI Credit Packs</div>
+      <div class="cr-mini">
+        <div class="cm-c" onclick="toast('Purchasing 50 credits for $9.99...','ok')"><div class="cm-n">50</div><div class="cm-l">Credits</div><div class="cm-p">$9.99</div><div class="cm-s">$0.20/credit</div></div>
+        <div class="cm-c pop" onclick="toast('Purchasing 150 credits for $24.99...','ok')"><div class="cm-n">150</div><div class="cm-l">Credits</div><div class="cm-p">$24.99</div><div class="cm-s">$0.17/credit</div></div>
+        <div class="cm-c" onclick="toast('Purchasing 400 credits for $59.99...','ok')"><div class="cm-n">400</div><div class="cm-l">Credits</div><div class="cm-p">$59.99</div><div class="cm-s">$0.15/credit</div></div>
+      </div>
+      <div style="margin-top:20px">
+        <div class="danger-c"><div class="danger-t">⚠ Clear Profile Data</div><div class="danger-d">Erase all saved profile info permanently.</div><button class="btn-red" onclick="if(confirm('Are you sure? This cannot be undone.'))toast('Profile data cleared.','err')">🗑 Clear</button></div>
+        <div class="danger-c"><div class="danger-t">↪ Log Out</div><div class="danger-d">Sign out of your account.</div><button class="btn-red" onclick="toast('You have been logged out.','ok')">↪ Log Out</button></div>
+      </div>
+    </div>
+    <div class="tab-panel" id="st-credits">
+      <div class="ca-box">
+        <div class="ca-row"><div class="ca-dot ca-sub">🔄</div><div><div class="ca-ttl">Plan upgraded from elite to free <span class="ca-tag ct-sub">Subscription</span></div><div class="ca-meta">Apr 25, 2026, 03:09 AM · Balance: <strong>30 credits</strong></div></div></div>
+        <div class="ca-row"><div class="ca-dot ca-add">＋</div><div style="flex:1"><div class="ca-ttl">test_unlock added <span class="ca-tag ct-add">Added</span></div><div class="ca-meta">Apr 25, 2026, 03:09 AM · Balance: <strong>30 credits</strong></div></div><div class="ca-amt">+10</div></div>
+        <div class="ca-row"><div class="ca-dot ca-sub">🔄</div><div><div class="ca-ttl">Plan upgraded from elite to free <span class="ca-tag ct-sub">Subscription</span></div><div class="ca-meta">Apr 25, 2026, 03:00 AM · Balance: <strong>20 credits</strong></div></div></div>
+        <div class="ca-row"><div class="ca-dot ca-add">＋</div><div style="flex:1"><div class="ca-ttl">test_unlock added <span class="ca-tag ct-add">Added</span></div><div class="ca-meta">Apr 25, 2026, 03:00 AM · Balance: <strong>20 credits</strong></div></div><div class="ca-amt">+10</div></div>
+        <div class="ca-row"><div class="ca-dot ca-sub">🔄</div><div><div class="ca-ttl">Plan upgraded from pro to free <span class="ca-tag ct-sub">Subscription</span></div><div class="ca-meta">Apr 25, 2026, 02:57 AM · Balance: <strong>10 credits</strong></div></div></div>
+      </div>
+    </div>
+    <div class="tab-panel" id="st-profile">
+      <div class="card">
+        <div class="sec-hd">🪪 Profile Information</div>
+        <div class="fr"><div class="fg"><label>Full Name</label><input value="Angel Jones"></div><div class="fg"><label>Phone</label><input placeholder="(555) 123-4567"></div></div>
+        <div class="fr"><div class="fg"><label>City, State</label><input placeholder="Los Angeles, CA"></div><div class="fg"><label>LinkedIn URL</label><input placeholder="linkedin.com/in/yourname"></div></div>
+        <div class="fg" style="margin-bottom:14px"><label>Professional Summary</label><textarea placeholder="Write a brief professional summary..."></textarea></div>
+        <div class="fg" style="margin-bottom:14px"><label>Target Job Title</label><input placeholder="e.g. Data Analyst"></div>
+        <div class="fg" style="margin-bottom:14px"><label>Key Skills</label><textarea placeholder="Python, SQL, Excel, Tableau..." style="min-height:70px"></textarea></div>
+        <button class="btn btn-p" onclick="toast('✅ Profile saved!','ok')">💾 Save Profile</button>
+      </div>
+    </div>
+    <div class="tab-panel" id="st-experience">
+      <div class="card">
+        <div class="sec-hd">💼 Work Experience</div>
+        <div id="exp-list">
+          <div style="border:1px solid var(--cb);border-radius:8px;padding:14px;margin-bottom:12px">
+            <div class="fr"><div class="fg"><label>Job Title</label><input placeholder="e.g. Data Entry Specialist"></div><div class="fg"><label>Company</label><input placeholder="e.g. ABC Corp"></div></div>
+            <div class="fr"><div class="fg"><label>Start Date</label><input placeholder="Jan 2022"></div><div class="fg"><label>End Date</label><input placeholder="Present"></div></div>
+            <div class="fg"><label>Description</label><textarea placeholder="Describe your responsibilities and achievements..." style="min-height:80px"></textarea></div>
+          </div>
+        </div>
+        <button class="btn btn-g" onclick="addExpEntry()" style="margin-bottom:14px">＋ Add Another Experience</button>
+        <button class="btn btn-p" onclick="toast('✅ Experience saved!','ok')">💾 Save Experience</button>
+      </div>
+    </div>
+    <div class="tab-panel" id="st-education">
+      <div class="card">
+        <div class="sec-hd">🎓 Education</div>
+        <div class="fr"><div class="fg"><label>Degree</label><input placeholder="e.g. Bachelor of Science in Business"></div><div class="fg"><label>School</label><input placeholder="e.g. UCLA"></div></div>
+        <div class="fr"><div class="fg"><label>Graduation Year</label><input placeholder="2019"></div><div class="fg"><label>GPA (optional)</label><input placeholder="3.8"></div></div>
+        <div class="fg" style="margin-bottom:14px"><label>Relevant Coursework (optional)</label><input placeholder="Statistics, Marketing, Finance..."></div>
+        <button class="btn btn-p" onclick="toast('✅ Education saved!','ok')">💾 Save Education</button>
+      </div>
+    </div>
+    <div class="tab-panel" id="st-notifications">
+      <div class="card">
+        <div class="sec-hd">🔔 Notification Preferences</div>
+        <div class="tgl-row"><div><div style="font-size:13px;font-weight:500">Email Notifications</div><div style="font-size:11px;color:var(--mut2)">Receive updates about your job applications</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="tgl-row"><div><div style="font-size:13px;font-weight:500">Weekly Job Digest</div><div style="font-size:11px;color:var(--mut2)">Get a weekly summary of matching jobs</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="tgl-row"><div><div style="font-size:13px;font-weight:500">Application Reminders</div><div style="font-size:11px;color:var(--mut2)">Reminders to follow up on applications</div></div><div class="tgl" onclick="this.classList.toggle('on')"></div></div>
+        <div class="tgl-row"><div><div style="font-size:13px;font-weight:500">AI Tip of the Day</div><div style="font-size:11px;color:var(--mut2)">Daily career tips from ZU</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+        <button class="btn btn-p" style="margin-top:14px" onclick="toast('✅ Preferences saved!','ok')">💾 Save Preferences</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESUME LIBRARY -->
+<div class="page" id="page-resumelibrary">
+  <div class="pi">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div class="ph" style="margin:0"><div class="ph-ico">📚</div><div><div class="ph-ttl">Resume Library</div><div class="ph-sub">All your saved resumes in one place</div></div></div>
+      <button class="btn btn-p" onclick="nav('resumebuilder')">＋ New Resume</button>
+    </div>
+    <div class="lib-grid" id="lib-grid">
+      <div class="lib-c"><div class="lib-prev" style="background:linear-gradient(135deg,#1e3a5f,#1a2233)">📄</div><div class="lib-body"><div class="lib-ttl">Data Entry Specialist</div><div class="lib-meta">Apr 29, 2026 · ATS: 90%</div><div class="lib-acts"><button class="lib-b" onclick="toast('Opening editor...','ok')">✏️ Edit</button><button class="lib-b" onclick="toast('PDF requires Pro plan','inf')">⬇ PDF</button><button class="lib-b" style="color:var(--red)" onclick="deleteResume(this)">🗑</button></div></div></div>
+      <div class="lib-c"><div class="lib-prev" style="background:linear-gradient(135deg,#3b2d5f,#1a2233)">📋</div><div class="lib-body"><div class="lib-ttl">Transcription Specialist</div><div class="lib-meta">Apr 24, 2026 · ATS: 78%</div><div class="lib-acts"><button class="lib-b" onclick="toast('Opening editor...','ok')">✏️ Edit</button><button class="lib-b" onclick="toast('PDF requires Pro plan','inf')">⬇ PDF</button><button class="lib-b" style="color:var(--red)" onclick="deleteResume(this)">🗑</button></div></div></div>
+      <div class="lib-c"><div class="lib-prev" style="background:linear-gradient(135deg,#1e4a3f,#1a2233)">🗂</div><div class="lib-body"><div class="lib-ttl">Clinical Research Data Entry</div><div class="lib-meta">Apr 24, 2026 · ATS: 89%</div><div class="lib-acts"><button class="lib-b" onclick="toast('Opening editor...','ok')">✏️ Edit</button><button class="lib-b" onclick="toast('PDF requires Pro plan','inf')">⬇ PDF</button><button class="lib-b" style="color:var(--red)" onclick="deleteResume(this)">🗑</button></div></div></div>
+    </div>
+    <div id="lib-empty" style="display:none;text-align:center;padding:60px 0">
+      <div style="font-size:48px;margin-bottom:16px;opacity:.4">📭</div>
+      <div style="font-size:18px;font-weight:700;margin-bottom:8px">No resumes yet</div>
+      <div style="font-size:12px;color:var(--mut2);margin-bottom:20px">Create your first resume to get started.</div>
+      <button class="btn btn-p" onclick="nav('resumebuilder')">📄 Create Resume</button>
+    </div>
+  </div>
+  <footer><div class="ft-bot" style="border:0;padding:0 28px 16px"><span class="ft-cp">© 2026 ResumeVaultGodAI.</span></div></footer>
+</div>
+
+<!-- REVIEWS -->
+<div class="page" id="page-reviews">
+  <div class="pi">
+    <div class="ph"><div class="ph-ico">⭐</div><div><div class="ph-ttl">Reviews</div><div class="ph-sub">What our users are saying about ResumeVaultGodAI</div></div></div>
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="font-size:48px;font-weight:800;color:var(--acc)">4.9</div>
+      <div style="font-size:20px;color:var(--acc);margin-bottom:6px">★★★★★</div>
+      <div style="font-size:12px;color:var(--mut2)">Based on 2,400+ reviews</div>
+    </div>
+    <div class="rv-grid" id="rv-grid">
+      <div class="rv-c"><div class="rv-stars">★★★★★</div><div class="rv-txt">"I got 3 interviews in the first week! The ATS optimization is real — I went from zero callbacks to multiple responses."</div><div class="rvr"><div class="rvr-av" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">MJ</div><div><div class="rvr-nm">Marcus J.</div><div class="rvr-rl">Software Engineer · Hired at Amazon</div></div></div></div>
+      <div class="rv-c"><div class="rv-stars">★★★★★</div><div class="rv-txt">"The AI resume builder saved me so much time. It tailored my resume to each job perfectly. Landed my dream job in 2 weeks!"</div><div class="rvr"><div class="rvr-av" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6)">ST</div><div><div class="rvr-nm">Sarah T.</div><div class="rvr-rl">Product Manager · Hired at Google</div></div></div></div>
+      <div class="rv-c"><div class="rv-stars">★★★★★</div><div class="rv-txt">"The auto-apply feature is a game changer. Applied to 200 jobs in one day while I slept. Got 15 callbacks the next morning!"</div><div class="rvr"><div class="rvr-av" style="background:linear-gradient(135deg,#22c55e,#06b6d4)">DW</div><div><div class="rvr-nm">Devon W.</div><div class="rvr-rl">Data Analyst · Hired at Meta</div></div></div></div>
+      <div class="rv-c"><div class="rv-stars">★★★★★</div><div class="rv-txt">"Finally a resume tool that actually understands ATS. My interview rate went from 5% to 40% in just two weeks. Worth every penny."</div><div class="rvr"><div class="rvr-av" style="background:linear-gradient(135deg,#f59e0b,#8b5cf6)">AL</div><div><div class="rvr-nm">Ashley L.</div><div class="rvr-rl">HR Manager · Career Changer</div></div></div></div>
+      <div class="rv-c"><div class="rv-stars">★★★★★</div><div class="rv-txt">"As a nurse transitioning to healthcare IT, this tool helped me highlight transferable skills perfectly. Got hired in 3 weeks!"</div><div class="rvr"><div class="rvr-av" style="background:linear-gradient(135deg,#ef4444,#f59e0b)">KM</div><div><div class="rvr-nm">Keisha M.</div><div class="rvr-rl">Healthcare IT · Career Transition</div></div></div></div>
+      <div class="rv-c"><div class="rv-stars">★★★★☆</div><div class="rv-txt">"The cover letter generator is incredible. It writes better cover letters than I ever could. Highly recommend the Pro plan!"</div><div class="rvr"><div class="rvr-av" style="background:linear-gradient(135deg,#3b82f6,#22c55e)">JR</div><div><div class="rvr-nm">James R.</div><div class="rvr-rl">Marketing Manager</div></div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:24px"><button class="btn btn-p btn-full" style="max-width:320px;margin:0 auto" onclick="openReviewModal()">✍️ Write a Review</button></div>
+  </div>
+  <footer><div class="ft-bot" style="border:0;padding:0 28px 16px"><span class="ft-cp">© 2026 ResumeVaultGodAI.</span></div></footer>
+</div>
+
+</div><!-- end .main -->
+
+<!-- ADD APP MODAL -->
+<div class="modal-bg" id="modal-app">
+  <div class="modal">
+    <div class="m-hd"><div class="m-ttl">＋ Add Application</div><button class="m-cls" onclick="closeModal('modal-app')">✕</button></div>
+    <div class="m-body">
+      <div class="fr"><div class="fg"><label>Job Title <span class="req">*</span></label><input id="m-jtitle" placeholder="e.g. Data Entry Clerk"></div><div class="fg"><label>Company <span class="req">*</span></label><input id="m-jco" placeholder="e.g. ABC Corp"></div></div>
+      <div class="fr"><div class="fg"><label>Location</label><input id="m-jloc" placeholder="Remote, Los Angeles CA..."></div><div class="fg"><label>Salary Range</label><input id="m-jsal" placeholder="e.g. $45,000 - $55,000"></div></div>
+      <div class="fr"><div class="fg"><label>Status</label><select id="m-jstatus"><option value="applied">Applied</option><option value="interviewing">Interviewing</option><option value="offer">Offer</option><option value="rejected">Rejected</option></select></div><div class="fg"><label>Applied Date</label><input id="m-jdate" type="date"></div></div>
+      <div class="fg"><label>Notes (optional)</label><textarea id="m-jnotes" placeholder="Any notes about this application..." style="min-height:70px"></textarea></div>
+    </div>
+    <div class="m-ft"><button class="btn btn-g" onclick="closeModal('modal-app')">Cancel</button><button class="btn btn-p" onclick="addApp()">＋ Add Application</button></div>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal-bg" id="modal-review">
+  <div class="modal">
+    <div class="m-hd"><div class="m-ttl">✍️ Write a Review</div><button class="m-cls" onclick="closeModal('modal-review')">✕</button></div>
+    <div class="m-body">
+      <div class="fg" style="margin-bottom:14px"><label>Your Rating</label>
+        <div style="display:flex;gap:6px;margin-top:6px" id="star-picker">
+          <span style="font-size:28px;cursor:pointer;color:var(--acc)" onclick="setStars(1)">★</span>
+          <span style="font-size:28px;cursor:pointer;color:var(--acc)" onclick="setStars(2)">★</span>
+          <span style="font-size:28px;cursor:pointer;color:var(--acc)" onclick="setStars(3)">★</span>
+          <span style="font-size:28px;cursor:pointer;color:var(--acc)" onclick="setStars(4)">★</span>
+          <span style="font-size:28px;cursor:pointer;color:var(--acc)" onclick="setStars(5)">★</span>
+        </div>
+      </div>
+      <div class="fr"><div class="fg"><label>Your Name</label><input id="rv-name" placeholder="e.g. John D."></div><div class="fg"><label>Your Role</label><input id="rv-role" placeholder="e.g. Software Engineer"></div></div>
+      <div class="fg"><label>Your Review <span class="req">*</span></label><textarea id="rv-text" placeholder="Share your experience with ResumeVaultGodAI..." style="min-height:100px"></textarea></div>
+    </div>
+    <div class="m-ft"><button class="btn btn-g" onclick="closeModal('modal-review')">Cancel</button><button class="btn btn-p" onclick="submitReview()">Submit Review</button></div>
+  </div>
+</div>
+
+<!-- ZU FLOATING BUTTON + CHAT -->
+<button class="zu-fab" onclick="toggleZU()">✦ Ask ZU</button>
+<div class="zu-chat" id="zu-chat">
+  <div class="zu-ch">
+    <div class="zu-ch-ttl">🤖 ZU — Your Career Bestie</div>
+    <button class="zu-ch-cls" onclick="toggleZU()">✕</button>
+  </div>
+  <div class="zu-msgs" id="zu-msgs">
+    <div class="zm bot">👋 Hey Angel! I'm ZU, your AI career bestie. I can help you build resumes, write cover letters, prep for interviews, and land your dream job. What do you need help with today?</div>
+  </div>
+  <div class="zu-inp-row">
+    <input id="zu-inp" placeholder="Ask ZU anything..." onkeydown="if(event.key==='Enter')sendZU()">
+    <button class="zu-send" onclick="sendZU()">→</button>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────
+let apps = [
+  {id:1,title:'Data Entry Clerk',company:'Miller Engineering Consultants',loc:'Remote',sal:'$18-$22/hr',date:'2026-04-29',status:'applied',match:90,notes:'Source: Indeed | AI resume & cover letter used.'},
+  {id:2,title:'Transcription & Metadata Specialist',company:'MediaLogix Corp',loc:'Remote',sal:'',date:'2026-04-24',status:'applied',match:78,notes:'Auto-applied via ApplyAI.'},
+  {id:3,title:'Clinical Research Data Entry',company:'BioMed Research Partners',loc:'Remote',sal:'$45,000-$52,000/year',date:'2026-04-24',status:'applied',match:89,notes:'Auto-applied via ApplyAI.'},
+  {id:4,title:'Remote Data Entry Clerk',company:'HealthStream Solutions',loc:'Remote (US)',sal:'$35,000-$42,000',date:'2026-04-23',status:'applied',match:95,notes:'Auto-applied via ApplyAI.'},
+];
+let nextId = 5;
+let starCount = 5;
+
+const zuReplies = [
+  "Great question! Tailor your resume for each specific job posting. Use the Job Analyzer to extract keywords first! 🎯",
+  "For best results, paste the full job description into the Resume Builder. The AI will automatically match your skills to the role! ⚡",
+  "Your ATS score matters most! Aim for 80%+ match. Use specific keywords from the job description — especially in your skills section. 📊",
+  "Don't forget to follow up 5-7 days after applying! Use the Follow-Up Email Writer to craft a professional message. It works! 📬",
+  "The #1 mistake job seekers make is using one generic resume for all jobs. Customize each one — it takes 2 minutes with AI! 🤖",
+  "I recommend applying to 10-15 jobs per week. Use Auto Apply to save time and cast a wider net! 🚀",
+  "Include quantified achievements: 'Increased sales by 30%' beats 'Responsible for sales' every time! 💡",
+  "For remote roles, emphasize self-management skills, communication tools, and any remote work experience. 🏠",
+];
+let zuIdx = 0;
+const zuMsgs = [
+  "Hey Angel! ⭐ Your job search is an exciting adventure, and every application brings you closer to your amazing future! Keep shining bright — the right opportunity is just around the corner! ✨",
+  "You're doing amazing! 🌟 Every rejection is just redirection toward a better opportunity.",
+  "Keep pushing! 💪 The right opportunity is looking for someone exactly like you.",
+  "Consistency is key! Apply daily, follow up weekly, and success will come! ⚡",
+];
+let zuMsgIdx = 0;
+
+const sampleJobs = [
+  {title:'Data Entry Specialist',company:'TechCorp Solutions',loc:'Remote',type:'Full-Time',sal:'$18-$22/hr',match:92},
+  {title:'Administrative Assistant',company:'Global Enterprises',loc:'Los Angeles, CA',type:'Full-Time',sal:'$45,000-$55,000',match:85},
+  {title:'Customer Service Rep',company:'ServiceNow Inc',loc:'Remote',type:'Part-Time',sal:'$17/hr',match:78},
+  {title:'Medical Records Specialist',company:'HealthStream Solutions',loc:'Remote',type:'Full-Time',sal:'$35,000-$42,000',match:88},
+  {title:'Research Data Coordinator',company:'BioMed Research',loc:'Remote',type:'Contract',sal:'$25/hr',match:81},
+  {title:'Operations Coordinator',company:'Logistics Plus',loc:'Los Angeles, CA',type:'Full-Time',sal:'$50,000-$60,000',match:74},
+];
+
+// ── NAVIGATION ────────────────────────────────────────────
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
+  const pg = document.getElementById('page-' + page);
+  if (pg) pg.classList.add('active');
+  const ni = document.getElementById('nav-' + page);
+  if (ni) ni.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ── TOAST ─────────────────────────────────────────────────
+function toast(msg, type='ok') {
+  const wrap = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity='0'; el.style.transition='.3s'; setTimeout(()=>el.remove(),300); }, 3200);
+}
+
+// ── MODALS ────────────────────────────────────────────────
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(m => m.addEventListener('click', e => { if(e.target===m) m.classList.remove('open'); }));
+
+// ── ZU ────────────────────────────────────────────────────
+function toggleZU() { document.getElementById('zu-chat').classList.toggle('open'); }
+function refreshZU() {
+  zuMsgIdx = (zuMsgIdx+1) % zuMsgs.length;
+  document.getElementById('zu-msg').textContent = zuMsgs[zuMsgIdx];
+}
+function sendZU() {
+  const inp = document.getElementById('zu-inp');
+  const val = inp.value.trim();
+  if (!val) return;
+  const msgs = document.getElementById('zu-msgs');
+  msgs.innerHTML += '<div class="zm usr">' + val + '</div>';
+  inp.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    const r = zuReplies[zuIdx++ % zuReplies.length];
+    msgs.innerHTML += '<div class="zm bot">🤖 ' + r + '</div>';
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 900);
+}
+
+// ── JOB ANALYZER ─────────────────────────────────────────
+function analyzeJob() {
+  const desc = document.getElementById('ja-desc').value.trim();
+  if (!desc) { toast('Please paste a job description first!','err'); return; }
+  toast('Analyzing job... (2 credits)','ok');
+  setTimeout(() => {
+    const words = [...new Set(desc.split(/\s+/).filter(w => w.length > 4 && /^[a-zA-Z]/.test(w)))].slice(0,16);
+    const score = Math.floor(Math.random()*20)+72;
+    document.getElementById('ja-keywords').innerHTML =
+      '<div style="font-size:12px;font-weight:600;color:var(--mut2);margin-bottom:8px">🔑 Key ATS Keywords Found:</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px">' +
+      words.map(k=>'<span style="background:rgba(245,158,11,.15);color:var(--acc);padding:3px 10px;border-radius:20px;font-size:11.5px">'+k+'</span>').join('') +
+      '</div>';
+    document.getElementById('ja-score').innerHTML =
+      '<div style="display:flex;align-items:center;gap:12px;margin-top:12px">' +
+      '<div style="font-size:32px;font-weight:800;color:var(--acc)">' + score + '%</div>' +
+      '<div><div style="font-size:13px;font-weight:600">ATS Match Score</div>' +
+      '<div style="font-size:11px;color:var(--mut2)">' + (score>=80?'Excellent match! ✅':'Consider adding more keywords.') + '</div></div>' +
+      '<button class="btn btn-p" style="margin-left:auto;font-size:12px" onclick="nav(\'resumebuilder\')">Build Optimized Resume →</button></div>';
+    document.getElementById('ja-results').style.display = 'block';
+    toast('✅ Analysis complete!','ok');
+  }, 1400);
+}
+
+// ── RESUME BUILDER ────────────────────────────────────────
+function rbTab(el, tab) {
+  document.querySelectorAll('.rb-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  ['build','quick','templates','upload','compare'].forEach(t => {
+    const d = document.getElementById('rb-'+t);
+    if (d) d.style.display = (t===tab) ? 'block' : 'none';
+  });
+}
+function rbMode(m) {
+  document.getElementById('rb-real').classList.toggle('active', m==='real');
+  document.getElementById('rb-ai').classList.toggle('active', m==='ai');
+}
+function setLen(n) {
+  document.getElementById('rl-1').classList.toggle('active', n===1);
+  document.getElementById('rl-f').classList.toggle('active', n===2);
+}
+function selectTemplate(name) { toast('✅ Template "' + name + '" selected!','ok'); rbTab(document.querySelectorAll('.rb-tab')[0],'build'); }
+function handleDrop(e) {
+  e.preventDefault(); e.currentTarget.style.borderColor='var(--acc)';
+  const f = e.dataTransfer.files[0];
+  if (f) { document.getElementById('dz-text').textContent = '✓ ' + f.name; toast('File uploaded: '+f.name,'ok'); }
+}
+function handleFileSelect(input) {
+  if (input.files[0]) { document.getElementById('dz-text').textContent = '✓ ' + input.files[0].name; toast('File uploaded: '+input.files[0].name,'ok'); }
+}
+function generateResume() {
+  const name = document.getElementById('rb-name').value || 'Your Name';
+  const email = document.getElementById('rb-email').value || 'email@example.com';
+  const phone = document.getElementById('rb-phone').value || '(555) 000-0000';
+  const loc = document.getElementById('rb-loc').value || 'City, State';
+  const title = document.getElementById('rb-jtitle').value || 'Professional';
+  const skills = document.getElementById('rb-skills').value || 'Communication, Problem-solving, Microsoft Office';
+  const exp = document.getElementById('rb-exp').value || 'Work experience here';
+  const edu = document.getElementById('rb-edu').value || 'Your education';
+  const summary = document.getElementById('rb-summary').value || 'Results-driven ' + title + ' with proven experience delivering high-quality work. Strong communicator with excellent attention to detail.';
+  document.getElementById('rb-preview').innerHTML =
+    '<div style="border-bottom:2px solid var(--acc);padding-bottom:12px;margin-bottom:14px">' +
+    '<div style="font-size:18px;font-weight:800;color:var(--txt)">' + name + '</div>' +
+    '<div style="font-size:12px;color:var(--mut2)">' + email + ' · ' + phone + ' · ' + loc + '</div></div>' +
+    '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--acc);margin-bottom:6px">PROFESSIONAL SUMMARY</div>' +
+    '<div style="margin-bottom:14px">' + summary + '</div>' +
+    '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--acc);margin-bottom:6px">SKILLS</div>' +
+    '<div style="margin-bottom:14px">' + skills + '</div>' +
+    '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--acc);margin-bottom:6px">EXPERIENCE</div>' +
+    '<div style="margin-bottom:14px;white-space:pre-line">' + exp + '</div>' +
+    '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--acc);margin-bottom:6px">EDUCATION</div>' +
+    '<div>' + edu + '</div>';
+  document.getElementById('rb-output').style.display = 'block';
+  document.getElementById('rb-output').scrollIntoView({behavior:'smooth'});
+  toast('✅ Resume generated successfully!','ok');
+}
+function saveToLibrary() {
+  const t = document.getElementById('rb-jtitle').value || 'My Resume';
+  const grid = document.getElementById('lib-grid');
+  const card = document.createElement('div');
+  card.className = 'lib-c';
+  card.innerHTML = '<div class="lib-prev" style="background:linear-gradient(135deg,#1e3a5f,#1a2233)">📄</div>' +
+    '<div class="lib-body"><div class="lib-ttl">' + t + '</div><div class="lib-meta">Just now · ATS: ' + (Math.floor(Math.random()*15)+80) + '%</div>' +
+    '<div class="lib-acts"><button class="lib-b" onclick="toast(\'Opening editor...\',\'ok\')">✏️ Edit</button><button class="lib-b" onclick="toast(\'PDF requires Pro plan\',\'inf\')">⬇ PDF</button><button class="lib-b" style="color:var(--red)" onclick="deleteResume(this)">🗑</button></div></div>';
+  grid.prepend(card);
+  toast('💾 Saved to Resume Library!','ok');
+}
+
+// ── COVER LETTER ──────────────────────────────────────────
+function generateCoverLetter() {
+  const title = document.getElementById('cl-title').value || '[Job Title]';
+  const co = document.getElementById('cl-co').value || '[Company]';
+  const hm = document.getElementById('cl-hm').value || 'Hiring Manager';
+  const desc = document.getElementById('cl-desc').value.trim();
+  if (!desc) { toast('Please paste the job description!','err'); return; }
+  toast('Generating cover letter... (3 credits)','ok');
+  setTimeout(() => {
+    document.getElementById('cl-preview').textContent =
+      'Dear ' + hm + ',\n\n' +
+      'I am writing to express my strong interest in the ' + title + ' position at ' + co + '. With my background and a proven track record of delivering accurate, high-quality results, I am confident in my ability to make an immediate and meaningful contribution to your team.\n\n' +
+      'Throughout my career, I have developed expertise in data management, record keeping, and administrative support. I am highly proficient with Microsoft Office Suite, various CRM platforms, and data management systems. My attention to detail and commitment to accuracy ensure that all work I produce meets the highest standards of quality.\n\n' +
+      'What particularly excites me about the opportunity at ' + co + ' is your commitment to innovation and excellence. I am eager to bring my skills to support your team\'s goals and contribute to your continued success.\n\n' +
+      'I would welcome the opportunity to discuss how my background and skills align with your needs. Thank you for your consideration — I look forward to hearing from you.\n\nBest regards,\nAngel Jones\nangeljonez0410@gmail.com';
+    document.getElementById('cl-output').style.display = 'block';
+    document.getElementById('cl-output').scrollIntoView({behavior:'smooth'});
+    toast('✅ Cover letter generated!','ok');
+  }, 1500);
+}
+function copyCL() {
+  const t = document.getElementById('cl-preview').textContent;
+  navigator.clipboard.writeText(t).then(()=>toast('📋 Copied to clipboard!','ok')).catch(()=>toast('Please select and copy manually','err'));
+}
+
+// ── FOLLOW-UP EMAIL ───────────────────────────────────────
+function generateEmail() {
+  const title = document.getElementById('fu-title').value || '[Job Title]';
+  const co = document.getElementById('fu-co').value || '[Company]';
+  const name = document.getElementById('fu-name').value || 'Hiring Manager';
+  const type = document.getElementById('fu-type').value;
+  toast('Generating email... (2 credits)','ok');
+  setTimeout(() => {
+    let body = '';
+    if (type.includes('Post-Application')) {
+      body = 'Dear ' + name + ',\n\nI hope this message finds you well. I recently submitted my application for the ' + title + ' role at ' + co + ' and wanted to follow up to reiterate my strong interest.\n\nI am very excited about the opportunity and believe my skills make me a strong candidate. I have attached my resume for your reference and would love to discuss how I can add value to your organization.\n\nPlease let me know if you need any additional information. I look forward to hearing from you.\n\nBest regards,\nAngel Jones\nangeljonez0410@gmail.com';
+    } else if (type.includes('Thank You')) {
+      body = 'Dear ' + name + ',\n\nThank you so much for taking the time to interview me for the ' + title + ' position at ' + co + '. It was a pleasure learning more about the role and the team.\n\nOur conversation reinforced my enthusiasm for this opportunity. I am confident that my skills align well with what you are looking for.\n\nPlease don\'t hesitate to reach out if you need any additional information. I look forward to hearing from you regarding next steps.\n\nWarm regards,\nAngel Jones';
+    } else {
+      body = 'Dear ' + name + ',\n\nI hope you are doing well. I am writing to check on the status of my application for the ' + title + ' position at ' + co + ', submitted approximately two weeks ago.\n\nI remain very interested in this opportunity and am confident in my ability to contribute to your team. If there is any additional information I can provide, please let me know.\n\nThank you for your time and consideration.\n\nBest regards,\nAngel Jones\nangeljonez0410@gmail.com';
+    }
+    document.getElementById('fu-preview').textContent = body;
+    document.getElementById('fu-output').style.display = 'block';
+    document.getElementById('fu-output').scrollIntoView({behavior:'smooth'});
+    toast('✅ Email generated!','ok');
+  }, 1200);
+}
+function copyFU() {
+  const t = document.getElementById('fu-preview').textContent;
+  navigator.clipboard.writeText(t).then(()=>toast('📋 Copied to clipboard!','ok')).catch(()=>toast('Please select and copy manually','err'));
+}
+
+// ── AUTO APPLY ────────────────────────────────────────────
+function searchJobs() {
+  const kw = document.getElementById('aa-kw').value.trim();
+  if (!kw) { toast('Please enter a job title or keywords!','err'); return; }
+  toast('Searching live jobs...','ok');
+  setTimeout(() => {
+    const results = sampleJobs.filter(() => Math.random() > 0.2);
+    document.getElementById('aa-count').textContent = results.length + ' jobs found';
+    document.getElementById('aa-list').innerHTML = results.map(j =>
+      '<div class="app-c"><div class="app-top">' +
+      '<div><div style="display:flex;align-items:center;gap:8px"><div class="app-ttl">'+j.title+'</div>' +
+      '<span class="s-bdg" style="background:rgba(34,197,94,.15);color:var(--grn)">'+j.match+'% match</span></div>' +
+      '<div class="app-co">@ '+j.company+'</div></div>' +
+      '<button class="btn btn-p" style="font-size:11px;padding:6px 12px" onclick="quickApply(\''+j.title+'\',\''+j.company+'\')">⚡ Auto Apply</button></div>' +
+      '<div class="app-meta"><span>📍 '+j.loc+'</span>'+(j.sal?'<span>💰 '+j.sal+'</span>':'')+'<span>⏰ '+j.type+'</span></div></div>'
+    ).join('');
+    document.getElementById('aa-results').style.display = 'block';
+    toast('✅ Found ' + results.length + ' matching jobs!','ok');
+  }, 1200);
+}
+function quickApply(title, company) {
+  apps.push({id:nextId++,title,company,loc:'Remote',sal:'',date:new Date().toISOString().split('T')[0],status:'applied',match:Math.floor(Math.random()*15)+80,notes:'Auto-applied via ApplyAI.'});
+  updateStats(); renderApps(apps);
+  toast('✅ Applied to "'+title+'" at '+company+'!','ok');
+}
+
+// ── TRACKER ───────────────────────────────────────────────
+function renderApps(list) {
+  const sc = {applied:'s-app',interviewing:'s-int',offer:'s-off',rejected:'s-rej'};
+  const si = {applied:'👤',interviewing:'🎤',offer:'🎉',rejected:'❌'};
+  const sl = {applied:'Applied',interviewing:'Interviewing',offer:'Offer',rejected:'Rejected'};
+  if (list.length === 0) {
+    document.getElementById('app-list').innerHTML = '<div style="text-align:center;padding:40px;color:var(--mut2)">No applications. Click "+ Add Application" to start!</div>';
+    return;
+  }
+  document.getElementById('app-list').innerHTML = list.map(a =>
+    '<div class="app-c" id="ac-'+a.id+'"><div class="app-top">' +
+    '<div><div style="display:flex;align-items:center;gap:8px"><div class="app-ttl">'+a.title+'</div>' +
+    '<span class="s-bdg '+sc[a.status]+'">'+si[a.status]+' '+sl[a.status]+'</span></div>' +
+    '<div class="app-co">@ '+a.company+'</div></div>' +
+    '<div class="app-acts">' +
+    '<select class="aab" style="padding:4px 8px;font-size:11px;border-radius:6px;background:var(--inp);border:1px solid var(--cb);color:var(--txt)" onchange="changeStatus('+a.id+',this.value)">' +
+    ['applied','interviewing','offer','rejected'].map(s=>'<option value="'+s+'"'+(a.status===s?' selected':'')+'>'+sl[s]+'</option>').join('') +
+    '</select>' +
+    '<button class="aab" style="color:var(--red)" onclick="deleteApp('+a.id+')">🗑</button></div></div>' +
+    '<div class="app-meta">'+(a.loc?'<span>📍 '+a.loc+'</span>':'')+(a.sal?'<span>💰 '+a.sal+'</span>':'')+(a.date?'<span>📅 '+a.date+'</span>':'')+(a.match?'<span style="color:var(--acc)">⚡ '+a.match+'%</span>':'')+'</div>' +
+    (a.notes?'<div class="app-src">'+a.notes+'</div>':'') +
+    '</div>'
+  ).join('');
+}
+function renderPipeline() {
+  const cols=[{s:'applied',l:'Applied',c:'var(--blu)'},{s:'interviewing',l:'Interviewing',c:'var(--acc)'},{s:'offer',l:'Offer',c:'var(--grn)'},{s:'rejected',l:'Rejected',c:'var(--red)'}];
+  document.getElementById('pipe-board').innerHTML = cols.map(col=>{
+    const ca=apps.filter(a=>a.status===col.s);
+    return '<div class="pipe-col"><div class="pipe-hd" style="color:'+col.c+'">'+col.l+' <span class="pipe-cnt">'+ca.length+'</span></div>'+
+    ca.map(a=>'<div class="pipe-card"><div class="pipe-ttl">'+a.title+'</div><div class="pipe-co">@ '+a.company+'</div><div class="pipe-dt">📅 '+a.date+'</div></div>').join('')+
+    (ca.length===0?'<div style="font-size:11px;color:var(--mut);padding:8px">Drop applications here</div>':'')+'</div>';
+  }).join('');
+}
+function updateStats() {
+  document.getElementById('tr-total').textContent = apps.length;
+  document.getElementById('tr-applied').textContent = apps.filter(a=>a.status==='applied').length;
+  document.getElementById('tr-int').textContent = apps.filter(a=>a.status==='interviewing').length;
+  document.getElementById('tr-off').textContent = apps.filter(a=>a.status==='offer').length;
+  document.getElementById('tr-rej').textContent = apps.filter(a=>a.status==='rejected').length;
+}
+function filterApps() {
+  const f = document.getElementById('tr-filter').value;
+  renderApps(f==='all' ? apps : apps.filter(a=>a.status===f));
+}
+function switchView(v) {
+  document.getElementById('vt-list').classList.toggle('active', v==='list');
+  document.getElementById('vt-pipe').classList.toggle('active', v==='pipeline');
+  document.getElementById('tr-list-view').style.display = v==='list'?'block':'none';
+  document.getElementById('tr-pipe-view').style.display = v==='pipeline'?'block':'none';
+  if (v==='pipeline') renderPipeline();
+}
+function changeStatus(id, status) {
+  const a = apps.find(x=>x.id===id);
+  if (a) { a.status=status; updateStats(); filterApps(); toast('Status updated!','ok'); }
+}
+function deleteApp(id) {
+  apps = apps.filter(a=>a.id!==id);
+  updateStats(); filterApps(); toast('Application deleted.','err');
+}
+function openAddApp() {
+  document.getElementById('m-jdate').value = new Date().toISOString().split('T')[0];
+  openModal('modal-app');
+}
+function addApp() {
+  const title=document.getElementById('m-jtitle').value.trim();
+  const co=document.getElementById('m-jco').value.trim();
+  if (!title||!co) { toast('Job title and company are required!','err'); return; }
+  apps.push({id:nextId++,title,company:co,loc:document.getElementById('m-jloc').value,sal:document.getElementById('m-jsal').value,date:document.getElementById('m-jdate').value,status:document.getElementById('m-jstatus').value,match:0,notes:document.getElementById('m-jnotes').value});
+  updateStats(); filterApps(); closeModal('modal-app');
+  ['m-jtitle','m-jco','m-jloc','m-jsal','m-jnotes'].forEach(id=>document.getElementById(id).value='');
+  toast('✅ "'+title+'" added to tracker!','ok');
+}
+
+// ── SETTINGS ─────────────────────────────────────────────
+function setTab(tab, el) {
+  document.querySelectorAll('.set-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('st-'+tab).classList.add('active');
+}
+function addExpEntry() {
+  const list=document.getElementById('exp-list');
+  const d=document.createElement('div');
+  d.style.cssText='border:1px solid var(--cb);border-radius:8px;padding:14px;margin-bottom:12px';
+  d.innerHTML='<div class="fr"><div class="fg"><label>Job Title</label><input placeholder="e.g. Data Entry Specialist"></div><div class="fg"><label>Company</label><input placeholder="e.g. ABC Corp"></div></div><div class="fr"><div class="fg"><label>Start Date</label><input placeholder="Jan 2022"></div><div class="fg"><label>End Date</label><input placeholder="Present"></div></div><div class="fg"><label>Description</label><textarea placeholder="Describe your responsibilities..." style="min-height:80px"></textarea></div><button onclick="this.parentElement.remove()" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:var(--red);padding:5px 10px;border-radius:6px;cursor:pointer;font-size:11px;font-family:Inter,sans-serif;margin-top:8px">Remove</button>';
+  list.appendChild(d);
+}
+
+// ── LIBRARY ───────────────────────────────────────────────
+function deleteResume(btn) {
+  const c=btn.closest('.lib-c');
+  c.style.opacity='0'; c.style.transition='.3s';
+  setTimeout(()=>{ c.remove(); const g=document.getElementById('lib-grid'); document.getElementById('lib-empty').style.display=g.children.length===0?'block':'none'; toast('Resume deleted.','err'); },300);
+}
+
+// ── REVIEWS ───────────────────────────────────────────────
+function setStars(n) {
+  starCount=n;
+  document.querySelectorAll('#star-picker span').forEach((s,i)=>{ s.textContent=i<n?'★':'☆'; s.style.color=i<n?'var(--acc)':'var(--mut2)'; });
+}
+function openReviewModal() { openModal('modal-review'); setStars(5); }
+function submitReview() {
+  const text=document.getElementById('rv-text').value.trim();
+  const name=document.getElementById('rv-name').value.trim()||'Anonymous';
+  const role=document.getElementById('rv-role').value.trim()||'Job Seeker';
+  if (!text) { toast('Please write your review!','err'); return; }
+  const colors=['#f59e0b,#ef4444','#8b5cf6,#3b82f6','#22c55e,#06b6d4','#ef4444,#f59e0b'];
+  const c=colors[Math.floor(Math.random()*colors.length)];
+  const initials=name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const stars='★'.repeat(starCount)+'☆'.repeat(5-starCount);
+  const card=document.createElement('div');
+  card.className='rv-c';
+  card.innerHTML='<div class="rv-stars">'+stars+'</div><div class="rv-txt">"'+text+'"</div><div class="rvr"><div class="rvr-av" style="background:linear-gradient(135deg,'+c+')">'+initials+'</div><div><div class="rvr-nm">'+name+'</div><div class="rvr-rl">'+role+'</div></div></div>';
+  document.getElementById('rv-grid').prepend(card);
+  closeModal('modal-review');
+  document.getElementById('rv-text').value=''; document.getElementById('rv-name').value=''; document.getElementById('rv-role').value='';
+  toast('✅ Review submitted! Thank you!','ok');
+}
+
+// ── ANALYTICS CHART ───────────────────────────────────────
+function initChart() {
+  const data=[1,0,2,1,4,0,1];
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const max=Math.max(...data,1);
+  document.getElementById('bar-chart').innerHTML=data.map(v=>'<div class="bar-w"><div class="bar" style="height:'+Math.max(v/max*90,4)+'px"></div></div>').join('');
+  document.getElementById('bar-labels').innerHTML=days.map(d=>'<div style="flex:1;text-align:center;font-size:10px;color:var(--mut)">'+d+'</div>').join('');
+}
+
+// ── INIT ──────────────────────────────────────────────────
+renderApps(apps);
+updateStats();
+initChart();
+</script>
+</body>
+</html>
